@@ -15,7 +15,11 @@ const require = createRequire(import.meta.url);
 const { Pool } = require(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'node_modules', 'pg'));
 
 const url = process.env.DATABASE_URL ?? 'postgres://trendz:trendz-dev-only@127.0.0.1:54329/trendzone';
-const pool = new Pool({ connectionString: url });
+const needsSsl = /supabase\.co|supabase\.com|sslmode=require/i.test(url);
+const pool = new Pool({
+  connectionString: needsSsl ? url.replace(/([?&])sslmode=[^&]*&?/i, '$1').replace(/[?&]$/, '') : url,
+  ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+});
 
 const today = () => new Date().toISOString().slice(0, 10);
 const addDays = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
