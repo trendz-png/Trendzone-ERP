@@ -2,30 +2,30 @@
   "name": "trendzone-erp",
   "private": true,
   "workspaces": [
-    "apps/api",
-    "apps/web"
+    "backend",
+    "frontend"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "db": "npm run db -w apps/api",
-    "migrate": "npm run migrate -w apps/api",
-    "seed": "npm run seed -w apps/api",
-    "create-admin": "npm run create-admin -w apps/api",
-    "dev:api": "npm run dev -w apps/api",
-    "dev:web": "npm run dev -w apps/web",
-    "build": "npm run build -w apps/api && npm run build -w apps/web",
-    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
-    "lint": "eslint apps",
-    "test": "npm test -w apps/api",
-    "test:e2e": "npm run build -w apps/api && playwright test",
-    "rotate-mfa-key": "npm run rotate-mfa-key -w apps/api",
-    "s3": "npm run s3 -w apps/api",
-    "test:storage": "npm run test:storage -w apps/api",
-    "demo:seed": "node apps/api/scripts/demo.mjs seed",
-    "demo:reset": "node apps/api/scripts/demo.mjs reset",
-    "demo:verify": "node apps/api/scripts/demo.mjs verify"
+    "db": "npm run db -w backend",
+    "migrate": "npm run migrate -w backend",
+    "seed": "npm run seed -w backend",
+    "create-admin": "npm run create-admin -w backend",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "lint": "eslint backend frontend",
+    "test": "npm test -w backend",
+    "test:e2e": "npm run build -w backend && playwright test",
+    "rotate-mfa-key": "npm run rotate-mfa-key -w backend",
+    "s3": "npm run s3 -w backend",
+    "test:storage": "npm run test:storage -w backend",
+    "demo:seed": "node backend/scripts/demo.mjs seed",
+    "demo:reset": "node backend/scripts/demo.mjs reset",
+    "demo:verify": "node backend/scripts/demo.mjs verify"
   },
   "overrides": {
     "@nestjs/cli": {

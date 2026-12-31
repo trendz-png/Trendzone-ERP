@@ -4,9 +4,9 @@
 
 Built and verified in this run:
 - Migration `007_cms_portals_support.sql` applied cleanly (additive only; adds `cms_pages`, `cms_revisions`, `cms_media`, public catalogue columns on `products`, `portal_memberships`, `support_tickets`, `support_messages`, `notification_deliveries`, numbering rules, and Phase 6 roles/RBAC).
-- Implemented `apps/api/src/modules/phase6.ts` (7 controllers covering `CMS-01`, `CMS-02`, `EXT-01..03`, `SVC-01`, `NTF-01`), registered in `app.ts`.
+- Implemented `backend/src/modules/phase6.ts` (7 controllers covering `CMS-01`, `CMS-02`, `EXT-01..03`, `SVC-01`, `NTF-01`), registered in `app.ts`.
 - Built 6 Phase 6 web routes (`/cms`, `/support`, `/portals`, `/portal/customer`, `/portal/supplier`, `/site`).
-- Added and passed Phase 6 API/privacy test suite (`apps/api/test/phase6.test.mjs`, natural exit `0`, 33.9s).
+- Added and passed Phase 6 API/privacy test suite (`backend/test/phase6.test.mjs`, natural exit `0`, 33.9s).
 
 ## Final results
 
@@ -15,11 +15,11 @@ Built and verified in this run:
 | `npm run typecheck` | Passed (0 errors, API & Web) |
 | `npm run lint` | Passed (0 errors, 0 warnings) |
 | `npm run build` | Passed (NestJS API + all 59 Next.js routes) |
-| `node --test apps/api/test/phase6.test.mjs` | 1 passed, 0 failed (natural exit `0`, 33.9s) |
-| `node --test apps/api/test/phase5.test.mjs` | 1 passed, 0 failed (natural exit `0`, 34.5s) |
-| `node --test apps/api/test/phase4.test.mjs` | 1 passed, 0 failed (natural exit `0`, 36.9s) |
-| `node --test apps/api/test/phase3.test.mjs` | 1 passed, 0 failed (natural exit `0`, 38.0s) |
-| `node --test apps/api/test/phase2.test.mjs` | 4 passed, 0 failed (natural exit `0`, 42.2s) |
+| `node --test backend/test/phase6.test.mjs` | 1 passed, 0 failed (natural exit `0`, 33.9s) |
+| `node --test backend/test/phase5.test.mjs` | 1 passed, 0 failed (natural exit `0`, 34.5s) |
+| `node --test backend/test/phase4.test.mjs` | 1 passed, 0 failed (natural exit `0`, 36.9s) |
+| `node --test backend/test/phase3.test.mjs` | 1 passed, 0 failed (natural exit `0`, 38.0s) |
+| `node --test backend/test/phase2.test.mjs` | 4 passed, 0 failed (natural exit `0`, 42.2s) |
 | `npx playwright test e2e/phases2-5.spec.mjs` | 2 passed, 0 failed (desktop & phone, 36 routes) |
 
 ## Baseline (before any change)
@@ -67,7 +67,7 @@ Migration `002_phase1_completion.sql` only adds; it removes no column or row.
 
 1. Read this file, [requirements.md](requirements.md) and any new answers in [decisions.md](decisions.md).
 2. Run `npm install`, then `npm test`.
-3. Add each schema change as a new file in `apps/api/migrations`. Do not edit applied migrations.
+3. Add each schema change as a new file in `backend/migrations`. Do not edit applied migrations.
 4. Update the coverage rows as each requirement is built and tested.
 
 ## Next
@@ -79,7 +79,7 @@ Migration `002_phase1_completion.sql` only adds; it removes no column or row.
 ## Conventions
 
 - Every route is denied unless marked `@Can`, `@SelfService` or `@Public`.
-- Filter lists with `scopeFilter` and single records with `findScoped` (`apps/api/src/common/access.ts`).
+- Filter lists with `scopeFilter` and single records with `findScoped` (`backend/src/common/access.ts`).
 - Non-GET requests need the header `x-requested-with: trendzone`.
 - Money and quantities are decimal strings, never floating point.
-- `actionStates` in `apps/api/src/modules/approvals.ts` is the single source for what the UI offers and the API allows.
+- `actionStates` in `backend/src/modules/approvals.ts` is the single source for what the UI offers and the API allows.

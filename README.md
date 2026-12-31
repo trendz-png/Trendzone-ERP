@@ -2,8 +2,8 @@
 
 ERP for Trendz Comfortz, developed by VGM Software. Phase 1 (CRM, sales orders, approval and master data) and Phase 2 (Purchasing, Inventory, approved BOM shortage dependency and 3-way invoice matching) are built and tested locally; neither is client-approved or production ready. See [docs/requirements.md](docs/requirements.md), [docs/er-diagram.md](docs/er-diagram.md), and [docs/permissions.md](docs/permissions.md).
 
-- `apps/api`: NestJS REST API and PostgreSQL migrations
-- `apps/web`: Next.js web app
+- `backend`: NestJS REST API and PostgreSQL migrations
+- `frontend`: Next.js web app
 - `e2e`: Playwright browser tests
 
 ## Run locally
@@ -53,7 +53,7 @@ The tests use temporary databases and files, not your development data. `test:st
 
 ## File storage
 
-By default files are kept in `apps/api/.data`. To use S3-compatible storage locally, run `npm run s3` and start the API with the variables it prints.
+By default files are kept in `backend/.data`. To use S3-compatible storage locally, run `npm run s3` and start the API with the variables it prints.
 
 ## Docker (optional)
 
@@ -61,11 +61,11 @@ By default files are kept in `apps/api/.data`. To use S3-compatible storage loca
 
 ## Password recovery
 
-**Forgotten password?** on the sign-in page sends a single-use link. In development the message is written to `apps/api/.data/outbox`; set `MAIL_TRANSPORT=smtp`, `SMTP_URL` and `MAIL_FROM` for real delivery. An administrator can also set a temporary password under **Administration**.
+**Forgotten password?** on the sign-in page sends a single-use link. In development the message is written to `backend/.data/outbox`; set `MAIL_TRANSPORT=smtp`, `SMTP_URL` and `MAIL_FROM` for real delivery. An administrator can also set a temporary password under **Administration**.
 
 ## Authenticator (MFA) keys
 
-Authenticator secrets are encrypted with `MFA_ENCRYPTION_KEYS`, kept outside the database and its backups. In development a key is generated in `apps/api/.secrets/mfa-keys`; keep that file with your development database.
+Authenticator secrets are encrypted with `MFA_ENCRYPTION_KEYS`, kept outside the database and its backups. In development a key is generated in `backend/.secrets/mfa-keys`; keep that file with your development database.
 
 **Upgrading:** `npm run migrate` encrypts existing secrets in the same transaction. Set the key first and back up the database; users keep their authenticator entries.
 

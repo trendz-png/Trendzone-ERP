@@ -9,16 +9,16 @@ None of these is client-approved.
 | # | Assumption | Where to change it |
 | --- | --- | --- |
 | A1 | Retail and online use retail prices; corporate and distributor use wholesale; dealer and franchise use dealer | Administration → channels |
-| A2 | Money rounds half-up to 2 decimals, per line | `apps/api/src/modules/pricing.ts` |
+| A2 | Money rounds half-up to 2 decimals, per line | `backend/src/modules/pricing.ts` |
 | A3 | Only sales managers, general managers and CEO approve orders, each within a configured value and discount limit; with no limit configured, nobody can approve | Administration screen |
-| A4 | A price lowered below list counts towards the discount limit | `apps/api/src/modules/pricing.ts` |
-| A5 | Credit exposure is approved, financially open orders; exceeding the limit blocks approval. Credit override is disabled until an authorised policy is provided | `apps/api/src/modules/approvals.ts` |
+| A4 | A price lowered below list counts towards the discount limit | `backend/src/modules/pricing.ts` |
+| A5 | Credit exposure is approved, financially open orders; exceeding the limit blocks approval. Credit override is disabled until an authorised policy is provided | `backend/src/modules/approvals.ts` |
 | A6 | Numbers look like `SO-2026-000001` and restart each calendar year | Administration → numbering; the year basis is in code |
 | A7 | Production blocks submit and approve until an accountant confirms each tax rate; changing a rate clears the confirmation | Products and tax screen |
 | A8 | Currency is INR and the interface is English | — |
-| A9 | Self-approval is disabled: the creator, submitter and last reviser of an order cannot approve or reject it. Reassigning an order keeps the original creator | `apps/api/src/modules/approvals.ts` |
+| A9 | Self-approval is disabled: the creator, submitter and last reviser of an order cannot approve or reject it. Reassigning an order keeps the original creator | `backend/src/modules/approvals.ts` |
 | A10 | Without configured steps, one independent approval is needed. Steps are fixed when the order is submitted; a step applies if it has no thresholds or one is met; each step needs a different person; the final step, and any step marked so, needs full value and discount authority | Administration → approval steps |
-| A11 | Changing submitted terms returns the order to draft for a fresh review | `apps/api/src/modules/sales-orders.ts` |
+| A11 | Changing submitted terms returns the order to draft for a fresh review | `backend/src/modules/sales-orders.ts` |
 | A12 | Sales executives are not granted export of quotations or orders | Administration → roles |
 | A13 | A password reset link lasts 30 minutes and can be used once; at most 3 are sent per account per hour | `RESET_TOKEN_MINUTES` |
 
@@ -27,9 +27,9 @@ None of these is client-approved.
 | Decision | Reason and effect |
 | --- | --- |
 | MFA secrets are stored as AES-256-GCM JWE using `jose`; keys come from `MFA_ENCRYPTION_KEYS` | A database copy alone cannot reveal them. Losing every key means users must enrol again |
-| Development without that variable uses a generated key in `apps/api/.secrets/mfa-keys` | Git-ignored, outside the database folder. Production requires the variable |
+| Development without that variable uses a generated key in `backend/.secrets/mfa-keys` | Git-ignored, outside the database folder. Production requires the variable |
 | Local S3-compatible service is SeaweedFS, downloaded once with a pinned version and checksum | Runs without Docker. It has no server-side encryption key management, so local use sets `S3_SSE=none` |
-| Mail is written to `apps/api/.data/outbox` in development | No mail provider is selected yet |
+| Mail is written to `backend/.data/outbox` in development | No mail provider is selected yet |
 
 ## Questions by business owner
 

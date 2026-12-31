@@ -5,11 +5,11 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { start, stop, validateTax } from '../apps/api/test/harness.mjs';
+import { start, stop, validateTax } from '../backend/test/harness.mjs';
 
 const WEB_PORT = '3310';
 const API_PORT = 4310;
-const webDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'apps', 'web');
+const webDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'frontend');
 
 export default async function setup() {
   const outbox = await mkdtemp(join(tmpdir(), 'trendz-e2e-outbox-'));

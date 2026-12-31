@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: trendzone-erp-api
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --workspace=backend --include-workspace-root && npm run build -w backend
+    startCommand: node backend/dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4100
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: MFA_ENCRYPTION_KEYS
+        sync: false
+      - key: STORAGE_DRIVER
+        value: s3
+      - key: S3_BUCKET
+        value: trendzone-prod
+      - key: S3_ENDPOINT
+        value: https://zuqgrzyzkoyptfhrvhli.supabase.co/storage/v1/s3
+      - key: S3_REGION
+        value: eu-west-1
+      - key: S3_SSE
+        value: none
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: MAIL_TRANSPORT
+        value: smtp
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false

@@ -14,13 +14,13 @@ Source: *TrendzOne ERP Technical Requirements*, Draft v1.0, 28 Dec 2026 (14 page
 | Pending validation | Built, but a business or tax rule needs client confirmation |
 | Not started | Nothing built |
 
-Migrations: **M1** [001_foundation.sql](../apps/api/migrations/001_foundation.sql), **M2** [002_phase1_completion.sql](../apps/api/migrations/002_phase1_completion.sql).
+Migrations: **M1** [001_foundation.sql](../backend/migrations/001_foundation.sql), **M2** [002_phase1_completion.sql](../backend/migrations/002_phase1_completion.sql).
 
 ## Test references
 
 | Ref | Test | File |
 | --- | --- | --- |
-| T1 | Anonymous, forged-origin and unauthorised requests are refused | [phase1.test.mjs](../apps/api/test/phase1.test.mjs) |
+| T1 | Anonymous, forged-origin and unauthorised requests are refused | [phase1.test.mjs](../backend/test/phase1.test.mjs) |
 | T2 | Tax rates must be validated before submit | 〃 |
 | T3 | All six channels, price lists, unique numbers under concurrency | 〃 |
 | T4 | Exclusive and inclusive tax with decimals; bad quantities refused | 〃 |
@@ -30,7 +30,7 @@ Migrations: **M1** [001_foundation.sql](../apps/api/migrations/001_foundation.sq
 | T8 | Concurrent approvals cannot exceed the credit limit | 〃 |
 | T9 | Owner and branch isolation, including search and totals | 〃 |
 | T10 | MFA, temporary passwords, lockout | 〃 |
-| C1 | Quotation revisions, PDF and Excel totals, preserved values on conversion | [completion.test.mjs](../apps/api/test/completion.test.mjs) |
+| C1 | Quotation revisions, PDF and Excel totals, preserved values on conversion | [completion.test.mjs](../backend/test/completion.test.mjs) |
 | C2 | Multi-level approval by distinct approvers; exactly one handoff; cancellation | 〃 |
 | C3 | Rejection, revision, resubmission; changed terms need fresh review | 〃 |
 | C4 | Denial for creator, submitter, reviser; record and file access | 〃 |
@@ -47,7 +47,7 @@ Migrations: **M1** [001_foundation.sql](../apps/api/migrations/001_foundation.sq
 | E4 | Editing a product leaves issued orders unchanged | [admin.spec.mjs](../e2e/admin.spec.mjs) |
 | E5 | User administration, password recovery, authenticator sign-in | 〃 |
 | E6 | Each channel: unique reference and attachment; key screens fit the viewport | 〃 |
-| F1–F3 | Upload and authorised download; denial including directly on the bucket; outage and restart | [storage-check.mjs](../apps/api/scripts/storage-check.mjs) |
+| F1–F3 | Upload and authorised download; denial including directly on the bucket; outage and restart | [storage-check.mjs](../backend/scripts/storage-check.mjs) |
 
 E1–E6 each run in Microsoft Edge at 1280×800 and 390×844 (12 runs). Results are in [progress.md](progress.md).
 
@@ -232,22 +232,22 @@ All are open. See [decisions.md](decisions.md). Phase 1 cannot be accepted until
 | 5 | No volumes, performance targets, retention period or recovery targets | Asked in decisions.md |
 | 6 | No currency or language requirement | INR and English assumed |
 
-[s-cust]: <../apps/web/app/(app)/customers/page.tsx>
-[s-cust1]: <../apps/web/app/(app)/customers/[id]/page.tsx>
-[s-leads]: <../apps/web/app/(app)/leads/page.tsx>
-[s-lead]: <../apps/web/app/(app)/leads/[id]/page.tsx>
-[s-quotes]: <../apps/web/app/(app)/quotations/page.tsx>
-[s-quote]: <../apps/web/app/(app)/quotations/[id]/page.tsx>
-[s-orders]: <../apps/web/app/(app)/orders/page.tsx>
-[s-new]: <../apps/web/app/(app)/orders/new/page.tsx>
-[s-order]: <../apps/web/app/(app)/orders/[id]/page.tsx>
-[s-appr]: <../apps/web/app/(app)/approvals/page.tsx>
-[s-admin]: <../apps/web/app/(app)/admin/page.tsx>
-[s-prod]: <../apps/web/app/(app)/products/page.tsx>
-[s-prod1]: <../apps/web/app/(app)/products/[id]/page.tsx>
-[a-crm]: ../apps/api/src/modules/crm.ts
-[a-quote]: ../apps/api/src/modules/quotations.ts
-[a-so]: ../apps/api/src/modules/sales-orders.ts
-[a-rules]: ../apps/api/src/modules/approvals.ts
-[a-mast]: ../apps/api/src/modules/masters.ts
-[a-admin]: ../apps/api/src/modules/admin.ts
+[s-cust]: <../frontend/app/(app)/customers/page.tsx>
+[s-cust1]: <../frontend/app/(app)/customers/[id]/page.tsx>
+[s-leads]: <../frontend/app/(app)/leads/page.tsx>
+[s-lead]: <../frontend/app/(app)/leads/[id]/page.tsx>
+[s-quotes]: <../frontend/app/(app)/quotations/page.tsx>
+[s-quote]: <../frontend/app/(app)/quotations/[id]/page.tsx>
+[s-orders]: <../frontend/app/(app)/orders/page.tsx>
+[s-new]: <../frontend/app/(app)/orders/new/page.tsx>
+[s-order]: <../frontend/app/(app)/orders/[id]/page.tsx>
+[s-appr]: <../frontend/app/(app)/approvals/page.tsx>
+[s-admin]: <../frontend/app/(app)/admin/page.tsx>
+[s-prod]: <../frontend/app/(app)/products/page.tsx>
+[s-prod1]: <../frontend/app/(app)/products/[id]/page.tsx>
+[a-crm]: ../backend/src/modules/crm.ts
+[a-quote]: ../backend/src/modules/quotations.ts
+[a-so]: ../backend/src/modules/sales-orders.ts
+[a-rules]: ../backend/src/modules/approvals.ts
+[a-mast]: ../backend/src/modules/masters.ts
+[a-admin]: ../backend/src/modules/admin.ts

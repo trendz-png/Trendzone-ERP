@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const pg = require(join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'node_modules', 'pg'));
+const pg = require(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'node_modules', 'pg'));
 
 const mode = process.argv[2] ?? 'verify';
 const url = process.env.DEMO_DATABASE_URL ?? 'postgres://trendz:trendz-dev-only@127.0.0.1:54329/trendzone_demo';

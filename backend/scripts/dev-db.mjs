@@ -1,4 +1,4 @@
-// Development-only PostgreSQL, stored in apps/api/.data. Staging and production use a managed server.
+// Development-only PostgreSQL, stored in backend/.data. Staging and production use a managed server.
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

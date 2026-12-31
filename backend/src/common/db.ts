@@ -4,7 +4,14 @@ import { config } from '../config';
 // Keep DATE as 'YYYY-MM-DD'; NUMERIC already arrives as a string.
 types.setTypeParser(1082, (value) => value);
 
-export const pool = new Pool({ connectionString: config.databaseUrl });
+const needsSsl = /supabase\.co|supabase\.com|sslmode=require/i.test(config.databaseUrl);
+const connectionString = needsSsl
+  ? config.databaseUrl.replace(/([?&])sslmode=[^&]*&?/i, '$1').replace(/[?&]$/, '')
+  : config.databaseUrl;
+export const pool = new Pool({
+  connectionString,
+  ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+});
 
 export type Db = Pool | PoolClient;
 

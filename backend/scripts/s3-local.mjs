@@ -105,7 +105,7 @@ export async function ensureBucket(endpoint, bucket) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const service = await startS3({ dir: join(root, '.data', 's3'), ports: { s3: 8333, filer: 8888, master: 9333, volume: 8340 } });
   await ensureBucket(service.endpoint, 'trendzone-dev');
-  console.log(`S3-compatible storage on ${service.endpoint}, bucket trendzone-dev. Credentials: apps/api/.secrets/s3-local.json
+  console.log(`S3-compatible storage on ${service.endpoint}, bucket trendzone-dev. Credentials: backend/.secrets/s3-local.json
 Start the API with STORAGE_DRIVER=s3 S3_BUCKET=trendzone-dev S3_ENDPOINT=${service.endpoint} S3_SSE=none
 and AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY from that file.`);
   process.on('SIGINT', () => service.child.kill());
