@@ -49,6 +49,16 @@ export default function DealerPortalPage() {
                   { label: 'Status', value: (r: any) => r.status, render: (r: any) => <Status value={r.status} /> },
                 ]} />
               </Card>
+              <Card title="Partner catalogue & pricing">
+                <DataTable caption="Partner catalogue" rows={d.catalogue ?? []} empty="No active products available." columns={[
+                  { label: 'SKU', value: (r: any) => r.sku },
+                  { label: 'Product', value: (r: any) => r.name },
+                  { label: 'Category', value: (r: any) => r.category ?? '—' },
+                  { label: 'Unit', value: (r: any) => r.unit_code },
+                  { label: 'Partner rate', value: (r: any) => r.unit_price, render: (r: any) => money(r.unit_price), numeric: true },
+                  { label: 'Warranty (mo)', value: (r: any) => r.warranty_months ?? '—' },
+                ]} />
+              </Card>
               <Card title="Support & warranty tickets">
                 <DataTable caption="Partner tickets" rows={d.tickets ?? []} empty="No support tickets." columns={[
                   { label: 'Ticket #', value: (r: any) => r.number },

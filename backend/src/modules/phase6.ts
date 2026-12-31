@@ -1,13 +1,17 @@
 /** Phase 6: CMS-01, CMS-02, EXT-01, EXT-02, EXT-03, SVC-01 & NTF-01. */
 import {
   BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get,
-  NotFoundException, Param, ParseUUIDPipe, Post, Put, Query,
+  NotFoundException, Param, ParseUUIDPipe, Post, Put, Query, StreamableFile, UploadedFile, UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { IsBoolean, IsIn, IsInt, IsOptional, IsUUID, Min } from 'class-validator';
+import { randomUUID } from 'node:crypto';
+import { config } from '../config';
 import { Can, CurrentUser, Public, SelfService, User } from '../common/access';
 import { audit } from '../common/audit';
 import { insert, one, pool, rows, tx, update } from '../common/db';
 import { nextNumber } from '../common/numbering';
+import { detectFileType, getFile, putFile, safeFilename } from '../common/storage';
 import { Quantity, Text } from '../common/validation';
 
 class CmsPageDto {
@@ -186,6 +190,52 @@ export class CmsController {
   unpublish(@Param('id', ParseUUIDPipe) id: string) {
     return update(pool, 'cms_pages', id, { status: 'unpublished', updated_at: new Date() });
   }
+
+  @Can('cms', 'view')
+  @Get('media')
+  media() {
+    return rows(pool, `SELECT id, title, alt_text, filename, mime_type, size_bytes, is_public, uploaded_at FROM cms_media ORDER BY uploaded_at DESC LIMIT 200`);
+  }
+
+  @Can('cms', 'create')
+  @Post('media')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: config.maxUploadBytes } }))
+  async uploadMedia(
+    @User() user: CurrentUser,
+    @UploadedFile() file: Express.Multer.File | undefined,
+    @Body() body: { title?: string; altText?: string; isPublic?: string },
+  ) {
+    if (!file) throw new BadRequestException('Choose a file to upload');
+    const filename = safeFilename(file.originalname);
+    const mimeType = detectFileType(filename, file.buffer);
+    if (!mimeType) throw new BadRequestException('Only valid PDF, PNG, or JPEG files are allowed');
+    const storageKey = `cms/${randomUUID()}-${filename}`;
+    await putFile(storageKey, file.buffer, mimeType);
+    const created = await insert(pool, 'cms_media', {
+      title: (body.title?.trim() || filename).slice(0, 200),
+      alt_text: body.altText?.trim()?.slice(0, 300) || null,
+      storage_key: storageKey,
+      filename,
+      mime_type: mimeType,
+      size_bytes: file.size,
+      is_public: body.isPublic === 'true',
+      uploaded_by: user.id,
+    });
+    await audit(pool, user, 'cms.media_upload', 'cms_media', created.id, 'success', filename);
+    return created;
+  }
+
+  @Can('cms', 'view')
+  @Get('media/:id/download')
+  async downloadMedia(@Param('id', ParseUUIDPipe) id: string) {
+    const item = await one(pool, `SELECT * FROM cms_media WHERE id = $1`, [id]);
+    if (!item) throw new NotFoundException('Media item not found');
+    const body = await getFile(item.storage_key);
+    return new StreamableFile(body, {
+      type: item.mime_type,
+      disposition: `attachment; filename="${item.filename}"`,
+    });
+  }
 }
 
 /** Staff control over external portal memberships. */
@@ -234,11 +284,37 @@ export class CustomerPortalController {
   async summary(@User() user: CurrentUser) {
     const m = await this.membership(user);
     const customer = await one(pool, `SELECT id, code, name, channel, credit_limit FROM customers WHERE id = $1`, [m.customer_id]);
+    const quotations = await rows(pool, `SELECT id, number, status, total, valid_until, created_at FROM quotations WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 100`, [m.customer_id]);
     const orders = await rows(pool, `SELECT id, number, status, total, due_date, created_at FROM sales_orders WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 100`, [m.customer_id]);
     const invoices = await rows(pool, `SELECT id, number, invoice_type, total, paid_amount, credited_amount, (total - paid_amount - credited_amount) AS balance_due, status, due_date FROM sales_invoices WHERE customer_id = $1 AND invoice_type <> 'proforma' ORDER BY created_at DESC LIMIT 100`, [m.customer_id]);
     const receipts = await rows(pool, `SELECT id, number, payment_mode, amount, receipt_date, status FROM customer_receipts WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 100`, [m.customer_id]);
     const tickets = await rows(pool, `SELECT id, number, category, subject, status, created_at FROM support_tickets WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 100`, [m.customer_id]);
-    return { portalType: m.portal_type, customer, orders, invoices, receipts, tickets };
+    const priceCol = customer?.channel === 'dealer' ? 'dealer_price'
+      : (customer?.channel === 'wholesale' || customer?.channel === 'distributor') ? 'wholesale_price'
+        : 'retail_price';
+    const catalogue = await rows(pool,
+      `SELECT id, sku, name, category, unit_code, ${priceCol} AS unit_price, warranty_months
+         FROM products WHERE is_active ORDER BY name LIMIT 100`);
+    return { portalType: m.portal_type, customer, quotations, orders, invoices, receipts, tickets, catalogue };
+  }
+
+  @SelfService()
+  @Post('tickets')
+  async createTicket(@User() user: CurrentUser, @Body() body: SupportTicketDto) {
+    const m = await this.membership(user);
+    return tx(async (db) => {
+      if (body.salesOrderId) {
+        const owned = await one(db, `SELECT id FROM sales_orders WHERE id = $1 AND customer_id = $2`, [body.salesOrderId, m.customer_id]);
+        if (!owned) throw new ForbiddenException('Order does not belong to your organization');
+      }
+      return insert(db, 'support_tickets', {
+        number: await nextNumber(db, 'support_ticket'), customer_id: m.customer_id,
+        sales_order_id: body.salesOrderId ?? null, product_id: body.productId ?? null,
+        affected_qty: body.affectedQty ?? '1', category: body.category,
+        priority: body.priority ?? 'normal', subject: body.subject,
+        description: body.description, created_by: user.id,
+      });
+    });
   }
 
   @SelfService()
@@ -270,8 +346,12 @@ export class SupplierPortalController {
     const rfqs = await rows(pool,
       `SELECT r.id, r.number, r.due_date, r.status, rs.status AS response_status FROM rfq_suppliers rs JOIN rfqs r ON r.id = rs.rfq_id WHERE rs.supplier_id = $1 ORDER BY r.created_at DESC`, [m.supplier_id]);
     const pos = await rows(pool, `SELECT id, number, status, total, created_at FROM purchase_orders WHERE supplier_id = $1 AND status IN ('issued','partially_received','received','closed') ORDER BY created_at DESC`, [m.supplier_id]);
+    const grns = await rows(pool,
+      `SELECT g.id, g.number, g.status, g.received_date, po.number AS po_number
+         FROM grns g JOIN purchase_orders po ON po.id = g.po_id
+        WHERE po.supplier_id = $1 ORDER BY g.created_at DESC LIMIT 100`, [m.supplier_id]);
     const invoices = await rows(pool, `SELECT id, number, supplier_invoice_no, billed_total, status, due_date FROM supplier_invoices WHERE supplier_id = $1 ORDER BY created_at DESC`, [m.supplier_id]);
-    return { supplier, rfqs, purchaseOrders: pos, invoices };
+    return { supplier, rfqs, purchaseOrders: pos, grns, invoices };
   }
 }
 

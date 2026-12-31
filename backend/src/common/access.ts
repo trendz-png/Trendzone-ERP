@@ -100,7 +100,9 @@ export class AccessGuard implements CanActivate {
     const permission = this.reflector.getAllAndOverride<string>(PERMISSION, targets);
     // Deny by default: every protected route declares a permission.
     if (!permission || !user.permissions[permission]) {
-      await audit(pool, user, 'access.denied', 'route', `${request.method} ${request.route?.path}`, 'denied', permission);
+      await audit(pool, user, 'access.denied', 'route', `${request.method} ${request.route?.path}`, 'denied', permission, undefined, {
+        ip: request.ip, userAgent: request.headers['user-agent'],
+      });
       throw new ForbiddenException('You do not have permission for this action');
     }
     return true;

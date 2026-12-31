@@ -9,12 +9,40 @@ import { api, day, useData } from '@/lib/api';
 export default function CmsPage() {
   const can = useCan();
   const state = useData<any[]>('/cms/pages');
+  const mediaState = useData<any[]>('/cms/media');
   const [error, setError] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   async function act(id: string, action: string) {
     setError('');
     try { await api(`/cms/pages/${id}/${action}`, { method: 'POST', body: {} }); state.reload(); }
     catch (e) { setError((e as Error).message); }
+  }
+
+  async function uploadMedia(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fileInput = form.elements.namedItem('file') as HTMLInputElement;
+    const titleInput = form.elements.namedItem('title') as HTMLInputElement;
+    const altInput = form.elements.namedItem('altText') as HTMLInputElement;
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    setError('');
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      if (titleInput.value.trim()) fd.append('title', titleInput.value.trim());
+      if (altInput.value.trim()) fd.append('altText', altInput.value.trim());
+      const res = await fetch('/api/cms/media', { method: 'POST', body: fd, headers: { 'x-requested-with': 'trendzone' } });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Upload failed');
+      form.reset();
+      mediaState.reload();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setUploading(false);
+    }
   }
 
   return (
@@ -54,6 +82,37 @@ export default function CmsPage() {
                   {r.status === 'published' && can('cms:approve') && <button type="button" className="link text-red-700" onClick={() => act(r.id, 'unpublish')}>Unpublish</button>}
                 </div>
               ) },
+            ]} />
+          )}
+        </Loaded>
+      </Card>
+      <Card title="Media library (private storage)">
+        {can('cms:create') && (
+          <form onSubmit={uploadMedia} className="mb-4 flex flex-wrap items-end gap-3">
+            <div>
+              <label className="mb-1 block text-xs text-slate-600">Title</label>
+              <input name="title" className="input" placeholder="Banner or brochure title" />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs text-slate-600">Alt text</label>
+              <input name="altText" className="input" placeholder="Image description" />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs text-slate-600">File (PDF/PNG/JPG)</label>
+              <input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg" required className="block text-sm" />
+            </div>
+            <button type="submit" disabled={uploading} className="btn-primary">{uploading ? 'Uploading…' : 'Upload media'}</button>
+          </form>
+        )}
+        <Loaded state={mediaState}>
+          {(rows) => (
+            <DataTable caption="CMS media" rows={rows} empty="No media uploaded yet." columns={[
+              { label: 'Title', value: (r) => r.title },
+              { label: 'File', value: (r) => r.filename },
+              { label: 'Type', value: (r) => r.mime_type },
+              { label: 'Size', value: (r) => `${Math.max(1, Math.round((r.size_bytes ?? 0) / 1024))} KB` },
+              { label: 'Uploaded', value: (r) => day(r.uploaded_at) },
+              { label: 'Download', value: () => '', render: (r) => <a className="link" href={`/api/cms/media/${r.id}/download`}>Download</a> },
             ]} />
           )}
         </Loaded>

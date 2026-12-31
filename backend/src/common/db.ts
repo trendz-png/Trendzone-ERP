@@ -8,9 +8,12 @@ const needsSsl = /supabase\.co|supabase\.com|sslmode=require/i.test(config.datab
 const connectionString = needsSsl
   ? config.databaseUrl.replace(/([?&])sslmode=[^&]*&?/i, '$1').replace(/[?&]$/, '')
   : config.databaseUrl;
+const sslConfig = process.env.DB_SSL_CA
+  ? { ca: process.env.DB_SSL_CA, rejectUnauthorized: true }
+  : { rejectUnauthorized: false };
 export const pool = new Pool({
   connectionString,
-  ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+  ...(needsSsl ? { ssl: sslConfig } : {}),
 });
 
 export type Db = Pool | PoolClient;

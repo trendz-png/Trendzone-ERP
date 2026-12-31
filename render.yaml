@@ -4,7 +4,7 @@ services:
     runtime: node
     region: frankfurt
     plan: free
-    buildCommand: npm ci --workspace=backend --include-workspace-root && npm run build -w backend
+    buildCommand: npm ci --include=dev --workspace=backend --include-workspace-root && npm run build -w backend
     startCommand: node backend/dist/main.js
     healthCheckPath: /api/health
     envVars:

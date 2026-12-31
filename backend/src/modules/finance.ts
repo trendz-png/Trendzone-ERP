@@ -2,7 +2,7 @@
  * double-entry accounting, expenses, bank reconciliation, costing, financial reports & integrations. */
 import {
   BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, Headers,
-  Param, ParseUUIDPipe, Post, Query, StreamableFile,
+  NotFoundException, Param, ParseUUIDPipe, Post, Query, StreamableFile,
 } from '@nestjs/common';
 import { Type } from 'class-transformer';
 import { ArrayMinSize, IsArray, IsDateString, IsIn, IsOptional, IsUUID, ValidateNested } from 'class-validator';
@@ -496,5 +496,46 @@ export class FinanceController {
       provider: body.provider, entity_type: body.entityType, entity_id: body.entityId,
       status: 'prepared', payload: JSON.stringify({ note: 'Prepared locally; external provider credentials not configured' }), created_by: user.id,
     }));
+  }
+
+  @Can('integrations', 'view')
+  @Get('invoices/:id/einvoice-payload')
+  async einvoicePayload(@Param('id', ParseUUIDPipe) id: string) {
+    const inv = await one(pool,
+      `SELECT i.*, c.name AS customer_name, c.gstin AS customer_gstin
+         FROM sales_invoices i LEFT JOIN customers c ON c.id = i.customer_id
+        WHERE i.id = $1`, [id]);
+    if (!inv) throw new NotFoundException('Invoice not found');
+    const lines = await rows(pool, `SELECT * FROM sales_invoice_lines WHERE invoice_id = $1 ORDER BY line_no`, [id]);
+    return {
+      schemaVersion: '1.1',
+      mode: 'readiness_export_only',
+      note: 'Do not submit live without validated GST/IRP credentials.',
+      docDtls: { typ: inv.invoice_type === 'credit_note' ? 'CRN' : 'INV', no: inv.number, dt: inv.invoice_date },
+      buyerDtls: { name: inv.customer_name, gstin: inv.customer_gstin ?? null },
+      itemList: lines.map((l: any) => ({
+        slNo: String(l.line_no), hsnCd: l.hsn_code ?? null, qty: l.quantity, unitPrice: l.unit_price,
+        totAmt: l.line_total, gstRt: l.gst_rate ?? null,
+      })),
+      valDtls: { totInvVal: inv.total, taxableAmt: inv.subtotal ?? null, taxAmt: inv.tax_total ?? null },
+    };
+  }
+
+  @Can('reports_fin', 'export')
+  @Get('reports/export-accounting')
+  async exportAccounting() {
+    const entries = await rows(pool,
+      `SELECT je.entry_no, je.entry_date, je.source_type, je.narration, a.code AS account_code, a.name AS account_name, jl.debit, jl.credit
+         FROM journal_entries je
+         JOIN journal_lines jl ON jl.entry_id = je.id
+         JOIN accounts a ON a.id = jl.account_id
+        ORDER BY je.created_at DESC, a.code LIMIT 5000`);
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const header = ['Entry #', 'Date', 'Source', 'Narration', 'Account Code', 'Account Name', 'Debit', 'Credit'].join(',');
+    const body = [header, ...entries.map((r: any) => [r.entry_no, r.entry_date, r.source_type, r.narration, r.account_code, r.account_name, r.debit, r.credit].map(esc).join(','))].join('\n');
+    return new StreamableFile(Buffer.from(body, 'utf8'), {
+      type: 'text/csv; charset=utf-8',
+      disposition: 'attachment; filename="accounting-journal-export.csv"',
+    });
   }
 }

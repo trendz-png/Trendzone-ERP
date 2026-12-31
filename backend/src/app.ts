@@ -3,6 +3,8 @@ import { Module, ValidationPipe } from '@nestjs/common';
 import { APP_GUARD, HttpAdapterHost, NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import helmet from 'helmet';
 import { config } from './config';
 import { AccessGuard } from './common/access';
 import { DatabaseErrorFilter } from './common/errors';
@@ -35,6 +37,12 @@ import { SuppliersController } from './modules/suppliers';
 import { WorkspaceController } from './modules/workspace';
 
 @Module({
+  imports: [
+    ThrottlerModule.forRoot([{
+      ttl: 60_000,
+      limit: config.production ? 120 : 2000,
+    }]),
+  ],
   controllers: [
     AuthController, AdminController, MastersController, CustomersController, LeadsController,
     QuotationsController, SalesOrdersController, WorkspaceController,
@@ -48,12 +56,24 @@ import { WorkspaceController } from './modules/workspace';
     PublicSiteController, CmsController, PortalAdminController,
     CustomerPortalController, SupplierPortalController, SupportController, NotificationsAdminController,
   ],
-  providers: [{ provide: APP_GUARD, useClass: AccessGuard }],
+  providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: AccessGuard },
+  ],
 })
 export class AppModule {}
 
 export async function createApp(): Promise<NestExpressApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: ['error', 'warn'] });
+  app.set('trust proxy', 1);
+  app.use(helmet({
+    contentSecurityPolicy: config.production
+      ? { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } }
+      : false,
+    hsts: { maxAge: 31_536_000, includeSubDomains: true, preload: true },
+    crossOriginResourcePolicy: { policy: 'same-origin' },
+    referrerPolicy: { policy: 'no-referrer' },
+  }));
   app.setGlobalPrefix('api');
   app.enableCors({ origin: config.webOrigin, credentials: true });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
