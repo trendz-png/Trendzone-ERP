@@ -217,7 +217,7 @@ export function DatePicker({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-[#e3d3c6] bg-white shadow-2xl shadow-[#2a140f]/20"
           >
-            <div className="flex items-center justify-between bg-[#2f1b14] px-3.5 py-2.5 text-white">
+            <div className="flex items-center justify-between bg-[#8c6244] px-3.5 py-2.5 text-white">
               <button type="button" onClick={() => stepMonth(-1)} className="rounded-lg p-1 transition-colors hover:bg-white/15" aria-label="Previous month">
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -299,7 +299,7 @@ export function DataTable<T>({ rows, columns, empty = 'Nothing here yet.', capti
       <div className="overflow-x-auto rounded-lg border border-[#e5d7ca]">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-[#f3ebe4] text-[11px] uppercase tracking-wider text-[#6b442a]">
+          <thead className="bg-[#f5ece3] text-[11px] uppercase tracking-wider text-[#7a5438]">
             <tr>
               {columns.map((column, index) => (
                 <th key={column.label} scope="col" className={`px-3.5 py-3 ${column.numeric ? 'text-right' : ''}`}

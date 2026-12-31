@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Neat & Clean Flat Red & Brown Palette (No Gradients, No Glass) */
-  --color-navy: #2f1b14;
-  --color-navy-light: #43281e;
+  /* Neat & Clean Flat Red & Light Brown Palette */
+  --color-navy: #5c3d28;
+  --color-navy-light: #7c583c;
   --color-teal: #9b1c1c;
   --color-cyan: #b91c1c;
-  --color-violet: #6b442a;
-  --color-emerald: #7c4a2d;
-  --color-amber: #a16207;
+  --color-violet: #a47551;
+  --color-emerald: #b08562;
+  --color-amber: #b45309;
   --color-rose: #9b1c1c;
 }
 
@@ -35,8 +35,8 @@
 html { scroll-behavior: smooth; }
 
 body {
-  color: #2f1b14;
-  background-color: #f8f4f0;
+  color: #3e2c20;
+  background-color: #faf5ef;
   @apply antialiased;
 }
 
@@ -59,7 +59,7 @@ body {
   }
   .form-label {
     @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.06em];
-    color: #6b442a;
+    color: #8c6244;
   }
   .btn {
     @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;

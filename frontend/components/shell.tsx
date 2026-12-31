@@ -94,10 +94,10 @@ const NAV: NavItem[] = [
 
 const QUICK_ACTIONS: { href: string; label: string; color: string; permission?: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { href: '/orders/new', label: 'New sales order', color: 'bg-[#9b1c1c] hover:bg-[#7f1d1d]', permission: 'sales_orders:create', icon: ShoppingCart },
-  { href: '/quotations/new', label: 'New quotation', color: 'bg-[#6b442a] hover:bg-[#52331f]', permission: 'quotations:create', icon: FileText },
-  { href: '/leads', label: 'Leads & enquiries', color: 'bg-[#7f1d1d] hover:bg-[#641616]', permission: 'leads:view', icon: Sparkles },
-  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'bg-[#8a4f26] hover:bg-[#6d3d1d]', permission: 'requisitions:view', icon: ClipboardList },
-  { href: '/production/work-orders', label: 'Work orders', color: 'bg-[#3e251c] hover:bg-[#2f1b14]', permission: 'work_orders:view', icon: Factory },
+  { href: '/quotations/new', label: 'New quotation', color: 'bg-[#a47551] hover:bg-[#8c6244]', permission: 'quotations:create', icon: FileText },
+  { href: '/leads', label: 'Leads & enquiries', color: 'bg-[#b91c1c] hover:bg-[#9b1c1c]', permission: 'leads:view', icon: Sparkles },
+  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'bg-[#b08562] hover:bg-[#946c4c]', permission: 'requisitions:view', icon: ClipboardList },
+  { href: '/production/work-orders', label: 'Work orders', color: 'bg-[#8c6244] hover:bg-[#754f35]', permission: 'work_orders:view', icon: Factory },
   { href: '/support', label: 'Support ticket', color: 'bg-[#881337] hover:bg-[#6d0f2b]', permission: 'support:view', icon: Headphones },
 ];
 
@@ -272,9 +272,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <nav
                 id="main-nav"
                 aria-label="Main"
-                className={`${open ? 'block' : 'hidden'} shrink-0 bg-[#2f1b14] p-3 text-white ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
+                className={`${open ? 'block' : 'hidden'} shrink-0 border-r border-[#dfd0c0] bg-[#a47551] p-3 text-white ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
               >
-                <Link href="/" className="mb-4 block rounded-xl bg-[#3d251b] px-3 py-2.5 transition-colors hover:bg-[#4a2e22]">
+                <Link href="/" className="mb-4 block rounded-xl bg-[#8c6244] px-3 py-2.5 transition-colors hover:bg-[#7a5438]">
                   <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
                 </Link>
                 <ul className="space-y-0.5 md:max-h-[calc(100vh-110px)] md:overflow-y-auto md:pr-1">
@@ -287,9 +287,9 @@ export function Shell({ children }: { children: ReactNode }) {
                           aria-current={active ? 'page' : undefined}
                           className={`group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${active
                             ? 'bg-[#9b1c1c] font-semibold text-white'
-                            : 'text-[#e8d6ca] hover:bg-[#3f261c] hover:text-white'}`}
+                            : 'text-[#fdf6ef] hover:bg-[#8c6244] hover:text-white'}`}
                         >
-                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-[#d9a282] group-hover:text-[#fca5a5]'}`} />
+                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-[#f3dfc9] group-hover:text-white'}`} />
                           <span className="truncate">{label}</span>
                         </Link>
                       </li>
