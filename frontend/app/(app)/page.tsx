@@ -15,8 +15,8 @@ import { useCan, useMe } from '@/components/shell';
 import { Card, DataTable, Loaded } from '@/components/ui';
 import { money, useData, words } from '@/lib/api';
 
-/* Neat & Clean Solid Red & Light Brown Palette */
-const PALETTE = ['#9b1c1c', '#a47551', '#c2410c', '#c49a76', '#b45309', '#b91c1c', '#8c6244', '#dc2626'];
+/* Trendz Comfortz Official Website Palette (trendzcomfortz.in) */
+const PALETTE = ['#c81e2b', '#0f1115', '#d9b693', '#5c626d', '#a51621', '#34a853', '#0284c7', '#e6cfb8'];
 
 const PANELS = [
   ['ordersByStatus', 'Sales orders by status'],
@@ -93,19 +93,19 @@ function KpiCard({
 function LiveOperationsMap({ data }: { data: Record<string, any[]> }) {
   const sum = (arr?: any[]) => (arr ?? []).reduce((s, r) => s + Number(r.count ?? 0), 0);
   const nodes = [
-    { id: 'crm', x: 75, y: 115, label: 'CRM & Leads', count: sum(data.leadsByStatus) + sum(data.quotationsByStatus), color: '#9b1c1c' },
-    { id: 'sales', x: 225, y: 55, label: 'Sales Orders', count: sum(data.ordersByStatus), color: '#7f1d1d' },
-    { id: 'pur', x: 225, y: 175, label: 'Purchasing', count: sum(data.requisitionsByStatus) + sum(data.purchaseOrdersByStatus), color: '#a47551' },
-    { id: 'prod', x: 400, y: 115, label: 'Manufacturing', count: sum(data.workOrdersByStatus), color: '#c49a76' },
-    { id: 'qc', x: 560, y: 55, label: 'QC & Gate', count: Number(data.pendingInspections?.[0]?.count ?? 0) + Number(data.pendingFinalQc?.[0]?.count ?? 0), color: '#b91c1c' },
-    { id: 'inv', x: 560, y: 175, label: 'Inventory', count: sum(data.stockSummary), color: '#8c6244' },
-    { id: 'fin', x: 720, y: 115, label: 'Finance & AP', count: sum(data.invoicesByStatus), color: '#9b1c1c' },
+    { id: 'crm', x: 75, y: 115, label: 'CRM & Leads', count: sum(data.leadsByStatus) + sum(data.quotationsByStatus), color: '#c81e2b' },
+    { id: 'sales', x: 225, y: 55, label: 'Sales Orders', count: sum(data.ordersByStatus), color: '#a51621' },
+    { id: 'pur', x: 225, y: 175, label: 'Purchasing', count: sum(data.requisitionsByStatus) + sum(data.purchaseOrdersByStatus), color: '#d9b693' },
+    { id: 'prod', x: 400, y: 115, label: 'Manufacturing', count: sum(data.workOrdersByStatus), color: '#5c626d' },
+    { id: 'qc', x: 560, y: 55, label: 'QC & Gate', count: Number(data.pendingInspections?.[0]?.count ?? 0) + Number(data.pendingFinalQc?.[0]?.count ?? 0), color: '#c81e2b' },
+    { id: 'inv', x: 560, y: 175, label: 'Inventory', count: sum(data.stockSummary), color: '#34a853' },
+    { id: 'fin', x: 720, y: 115, label: 'Finance & AP', count: sum(data.invoicesByStatus), color: '#0284c7' },
   ];
   const edges: [number, number][] = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6]];
 
   return (
     <Card title="Live Order-to-Cash Flow Map">
-      <div className="overflow-x-auto rounded-lg border border-[#e5d7ca] bg-[#f5ece3] p-4">
+      <div className="overflow-x-auto rounded-[12px] border border-[#1f2229] bg-[#0f1115] p-4">
         <svg viewBox="0 0 800 230" className="h-auto w-full min-w-[620px]" role="img" aria-label="Animated live order to cash flow map">
           {edges.map(([a, b], i) => {
             const na = nodes[a];
@@ -114,8 +114,8 @@ function LiveOperationsMap({ data }: { data: Record<string, any[]> }) {
             const d = `M ${na.x} ${na.y} C ${mx} ${na.y}, ${mx} ${nb.y}, ${nb.x} ${nb.y}`;
             return (
               <g key={i}>
-                <path d={d} fill="none" stroke="#dccab8" strokeWidth="3" />
-                <path d={d} fill="none" stroke="#9b1c1c" strokeWidth="2" className="flow-dash" />
+                <path d={d} fill="none" stroke="#2c303a" strokeWidth="3" />
+                <path d={d} fill="none" stroke="#c81e2b" strokeWidth="2" className="flow-dash" />
               </g>
             );
           })}
@@ -125,9 +125,9 @@ function LiveOperationsMap({ data }: { data: Record<string, any[]> }) {
                 <animate attributeName="r" values="24;36;24" dur="2.8s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="0.28;0.05;0.28" dur="2.8s" repeatCount="indefinite" />
               </circle>
-              <circle cx={n.x} cy={n.y} r="22" fill="#ffffff" stroke={n.color} strokeWidth="3" />
-              <text x={n.x} y={n.y + 5} textAnchor="middle" fill="#3e2c20" fontSize="13" fontWeight="800">{n.count}</text>
-              <text x={n.x} y={n.y + 42} textAnchor="middle" fill="#5c3d28" fontSize="11" fontWeight="700">{n.label}</text>
+              <circle cx={n.x} cy={n.y} r="22" fill="#181b21" stroke={n.color} strokeWidth="3" />
+              <text x={n.x} y={n.y + 5} textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">{n.count}</text>
+              <text x={n.x} y={n.y + 42} textAnchor="middle" fill="#e6cfb8" fontSize="11" fontWeight="600">{n.label}</text>
             </g>
           ))}
         </svg>
@@ -144,41 +144,41 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-5">
-      {/* Clean Solid Light Brown Hero Banner */}
+      {/* Official Trendz Comfortz Dark Editorial Hero Banner */}
       <motion.section
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl border border-[#e3d2c0] bg-[#f3e7db] p-6 text-[#3e2c20] md:p-7"
+        className="rounded-[16px] border border-[#1f2229] bg-[#0d0b0a] p-6 text-[#f8f5f0] md:p-7"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#7a5438] border border-[#e3d2c0]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#9b1c1c]" />
-              <span>TrendzOne Live Command Center</span>
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#2c2f36] bg-[#181b21] px-3 py-1 text-xs font-semibold text-[#e6cfb8]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#c81e2b]" />
+              <span>Trendz Comfortz · Live Command Center</span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#3e2c20] md:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-white md:text-3xl">
               Welcome back, {me.fullName || 'Team'}
             </h1>
-            <p className="mt-1 text-sm text-[#7a5438]">
+            <p className="mt-1 text-sm text-[#e6cfb8]/85">
               Real-time sales, procurement, manufacturing, quality, inventory &amp; finance analytics.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {can('sales_orders:create') && (
-              <Link href="/orders/new" className="inline-flex items-center gap-1.5 rounded-lg bg-[#9b1c1c] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7f1d1d]">
+              <Link href="/orders/new" className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#c81e2b] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#a51621]">
                 <Plus className="h-4 w-4" /> New Order
               </Link>
             )}
             {can('quotations:create') && (
-              <Link href="/quotations/new" className="inline-flex items-center gap-1.5 rounded-lg bg-[#a47551] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8c6244]">
-                <Sparkles className="h-4 w-4" /> New Quote
+              <Link href="/quotations/new" className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#181b21] px-4 py-2 text-sm font-semibold text-white border border-[#2c2f36] transition-colors hover:bg-[#242830]">
+                <Sparkles className="h-4 w-4 text-[#e6cfb8]" /> New Quote
               </Link>
             )}
             <button
               type="button"
               onClick={() => setShowTables((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#c9b099] bg-white px-4 py-2 text-sm font-semibold text-[#5c3d28] transition-colors hover:bg-[#faf5ef]"
+              className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#3a3d45] bg-transparent px-4 py-2 text-sm font-semibold text-[#f8f5f0] transition-colors hover:bg-[#181b21]"
             >
               <Activity className="h-4 w-4" />
               {showTables ? 'Hide Tables' : 'Show Tables'}
@@ -218,22 +218,22 @@ export default function Dashboard() {
               {/* Clean Solid KPI Cards */}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {data.ordersByStatus && (
-                  <KpiCard label="Total sales orders" value={totalOrders} href="/orders" icon={ShoppingCart} color="bg-[#9b1c1c]" delay={0.04} />
+                  <KpiCard label="Total sales orders" value={totalOrders} href="/orders" icon={ShoppingCart} color="bg-[#c81e2b]" delay={0.04} />
                 )}
                 {data.approvedByChannel && (
-                  <KpiCard label="Approved revenue" value={approvedValue} href="/orders" icon={TrendingUp} color="bg-[#a47551]" isMoney delay={0.08} />
+                  <KpiCard label="Approved revenue" value={approvedValue} href="/orders" icon={TrendingUp} color="bg-[#0f1115]" isMoney delay={0.08} />
                 )}
                 {data.workOrdersByStatus && (
-                  <KpiCard label="Work orders" value={totalWorkOrders} href="/production/work-orders" icon={Factory} color="bg-[#8c6244]" delay={0.12} />
+                  <KpiCard label="Work orders" value={totalWorkOrders} href="/production/work-orders" icon={Factory} color="bg-[#5c626d]" delay={0.12} />
                 )}
                 {data.purchaseOrdersByStatus && (
-                  <KpiCard label="Purchase orders" value={totalPOs} href="/purchasing/orders" icon={Truck} color="bg-[#b45309]" delay={0.16} />
+                  <KpiCard label="Purchase orders" value={totalPOs} href="/purchasing/orders" icon={Truck} color="bg-[#a51621]" delay={0.16} />
                 )}
                 {qcCount !== undefined && (
-                  <KpiCard label="Pending incoming QC" value={Number(qcCount)} href="/purchasing/inspections" icon={ClipboardCheck} color="bg-[#7c4a2d]" delay={0.2} />
+                  <KpiCard label="Pending incoming QC" value={Number(qcCount)} href="/purchasing/inspections" icon={ClipboardCheck} color="bg-[#181b21]" delay={0.2} />
                 )}
                 {finalQcCount !== undefined && (
-                  <KpiCard label="Pending final QC" value={Number(finalQcCount)} href="/production/qc" icon={CheckCircle2} color="bg-[#881337]" delay={0.24} />
+                  <KpiCard label="Pending final QC" value={Number(finalQcCount)} href="/production/qc" icon={CheckCircle2} color="bg-[#c81e2b]" delay={0.24} />
                 )}
                 {reorderCount !== undefined && (
                   <KpiCard
@@ -241,7 +241,7 @@ export default function Dashboard() {
                     value={Number(reorderCount)}
                     href="/inventory/reorder"
                     icon={reorderCount > 0 ? AlertTriangle : Boxes}
-                    color={reorderCount > 0 ? 'bg-[#b91c1c]' : 'bg-[#5c2c18]'}
+                    color={reorderCount > 0 ? 'bg-[#c81e2b]' : 'bg-[#34a853]'}
                     delay={0.28}
                   />
                 )}
@@ -251,7 +251,7 @@ export default function Dashboard() {
                     value={(data.invoicesByStatus ?? []).reduce((s, r) => s + Number(r.count ?? 0), 0)}
                     href="/purchasing/invoices"
                     icon={Wallet}
-                    color="bg-[#a47551]"
+                    color="bg-[#0f1115]"
                     delay={0.32}
                   />
                 )}
@@ -271,7 +271,7 @@ export default function Dashboard() {
                           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6b442a' }} />
                           <YAxis tick={{ fontSize: 11, fill: '#6b442a' }} />
                           <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e5d7ca' }} />
-                          <Bar dataKey="count" name="Orders" fill="#9b1c1c" radius={[6, 6, 0, 0]} animationDuration={850} />
+                          <Bar dataKey="count" name="Orders" fill="#c81e2b" radius={[6, 6, 0, 0]} animationDuration={850} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -303,7 +303,7 @@ export default function Dashboard() {
                           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6b442a' }} />
                           <YAxis tick={{ fontSize: 11, fill: '#6b442a' }} />
                           <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e5d7ca' }} />
-                          <Area type="monotone" dataKey="count" name="POs" stroke="#a47551" strokeWidth={2.5} fill="#eddcd0" fillOpacity={0.7} animationDuration={900} />
+                          <Area type="monotone" dataKey="count" name="POs" stroke="#0f1115" strokeWidth={2.5} fill="#e6cfb8" fillOpacity={0.75} animationDuration={900} />
                         </AreaChart>
                       </ResponsiveContainer>
                     </div>
@@ -319,7 +319,7 @@ export default function Dashboard() {
                           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6b442a' }} />
                           <YAxis tick={{ fontSize: 11, fill: '#6b442a' }} />
                           <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e5d7ca' }} />
-                          <Bar dataKey="count" name="Work Orders" fill="#a47551" radius={[6, 6, 0, 0]} animationDuration={850} />
+                          <Bar dataKey="count" name="Work Orders" fill="#0f1115" radius={[6, 6, 0, 0]} animationDuration={850} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>

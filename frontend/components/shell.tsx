@@ -93,12 +93,12 @@ const NAV: NavItem[] = [
 ];
 
 const QUICK_ACTIONS: { href: string; label: string; color: string; permission?: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { href: '/orders/new', label: 'New sales order', color: 'bg-[#9b1c1c] hover:bg-[#7f1d1d]', permission: 'sales_orders:create', icon: ShoppingCart },
-  { href: '/quotations/new', label: 'New quotation', color: 'bg-[#a47551] hover:bg-[#8c6244]', permission: 'quotations:create', icon: FileText },
-  { href: '/leads', label: 'Leads & enquiries', color: 'bg-[#b91c1c] hover:bg-[#9b1c1c]', permission: 'leads:view', icon: Sparkles },
-  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'bg-[#b08562] hover:bg-[#946c4c]', permission: 'requisitions:view', icon: ClipboardList },
-  { href: '/production/work-orders', label: 'Work orders', color: 'bg-[#8c6244] hover:bg-[#754f35]', permission: 'work_orders:view', icon: Factory },
-  { href: '/support', label: 'Support ticket', color: 'bg-[#881337] hover:bg-[#6d0f2b]', permission: 'support:view', icon: Headphones },
+  { href: '/orders/new', label: 'New sales order', color: 'bg-[#c81e2b] hover:bg-[#a51621]', permission: 'sales_orders:create', icon: ShoppingCart },
+  { href: '/quotations/new', label: 'New quotation', color: 'bg-[#0f1115] hover:bg-[#22262f]', permission: 'quotations:create', icon: FileText },
+  { href: '/leads', label: 'Leads & enquiries', color: 'bg-[#181b21] hover:bg-[#2a2e37]', permission: 'leads:view', icon: Sparkles },
+  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'bg-[#5c626d] hover:bg-[#464b54]', permission: 'requisitions:view', icon: ClipboardList },
+  { href: '/production/work-orders', label: 'Work orders', color: 'bg-[#0f1115] hover:bg-[#22262f]', permission: 'work_orders:view', icon: Factory },
+  { href: '/support', label: 'Support ticket', color: 'bg-[#a51621] hover:bg-[#88121b]', permission: 'support:view', icon: Headphones },
 ];
 
 function GlobalSearch() {
@@ -121,8 +121,8 @@ function GlobalSearch() {
   return (
     <div className="relative min-w-0 flex-1 md:mx-auto md:max-w-lg">
       <label htmlFor="global-search" className="sr-only">Search records</label>
-      <div className={`relative flex items-center rounded-full border bg-[#faf5f0] transition-all duration-300 ${focused ? 'border-[#9b1c1c] bg-white shadow-lg shadow-[#9b1c1c]/15 ring-4 ring-[#9b1c1c]/10' : 'border-[#e3d3c6] hover:border-[#b7795b]'}`}>
-        <SearchIcon className={`ml-3.5 h-4 w-4 shrink-0 transition-colors ${focused ? 'text-[#9b1c1c]' : 'text-[#8b6f5c]'}`} />
+      <div className={`relative flex items-center rounded-full border bg-[#f7f6f2] transition-colors duration-150 ${focused ? 'border-[#c81e2b] bg-white ring-2 ring-[#c81e2b]/15' : 'border-[#dfddd6] hover:border-[#b7b4ac]'}`}>
+        <SearchIcon className={`ml-3.5 h-4 w-4 shrink-0 transition-colors ${focused ? 'text-[#c81e2b]' : 'text-[#5c626d]'}`} />
         <input
           ref={inputRef}
           id="global-search"
@@ -239,7 +239,7 @@ function QuickAddFab({ user }: { user: Me }) {
         onClick={() => setOpen((v) => !v)}
         aria-label="Quick create new record"
         aria-expanded={open}
-        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-[#9b1c1c] text-white shadow-lg transition-colors hover:bg-[#7f1d1d]"
+        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-[#c81e2b] text-white shadow-lg transition-colors hover:bg-[#a51621]"
       >
         <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.2 }}>
           <Plus className="h-6 w-6" />
@@ -272,9 +272,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <nav
                 id="main-nav"
                 aria-label="Main"
-                className={`${open ? 'block' : 'hidden'} shrink-0 border-r border-[#dfd0c0] bg-[#a47551] p-3 text-white ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
+                className={`${open ? 'block' : 'hidden'} shrink-0 border-r border-[#1f2229] bg-[#0f1115] p-3 text-[#f8f5f0] ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
               >
-                <Link href="/" className="mb-4 block rounded-xl bg-[#8c6244] px-3 py-2.5 transition-colors hover:bg-[#7a5438]">
+                <Link href="/" className="mb-4 block rounded-[12px] bg-[#181b21] px-3 py-2.5 transition-colors hover:bg-[#22262e]">
                   <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
                 </Link>
                 <ul className="space-y-0.5 md:max-h-[calc(100vh-110px)] md:overflow-y-auto md:pr-1">
@@ -285,11 +285,11 @@ export function Shell({ children }: { children: ReactNode }) {
                         <Link
                           href={href}
                           aria-current={active ? 'page' : undefined}
-                          className={`group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${active
-                            ? 'bg-[#9b1c1c] font-semibold text-white'
-                            : 'text-[#fdf6ef] hover:bg-[#8c6244] hover:text-white'}`}
+                          className={`group flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm transition-colors duration-150 ${active
+                            ? 'bg-[#c81e2b] font-semibold text-white'
+                            : 'text-[#e6e3dd] hover:bg-[#181b21] hover:text-white'}`}
                         >
-                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-[#f3dfc9] group-hover:text-white'}`} />
+                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-[#e6cfb8] group-hover:text-[#fda4af]'}`} />
                           <span className="truncate">{label}</span>
                         </Link>
                       </li>
@@ -298,7 +298,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 </ul>
               </nav>
               <div className="min-w-0 flex-1">
-                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-[#e5d7ca] bg-white px-4 py-3">
+                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-[#e6e4dd] bg-white px-4 py-3">
                   <button
                     type="button"
                     className="btn-secondary"
@@ -318,7 +318,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     )}
                     {!restricted && <Notifications />}
                     <div className="hidden items-center gap-2 rounded-full border border-[#e3d3c6] bg-[#faf5f0] py-1 pl-1 pr-3 shadow-sm lg:flex">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#9b1c1c] text-xs font-bold text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c81e2b] text-xs font-bold text-white">
                         {initials}
                       </span>
                       <span className="text-sm font-medium text-[#2a140f]">{user.fullName}</span>

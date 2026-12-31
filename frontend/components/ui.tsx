@@ -9,7 +9,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
   return (
     <div className="animate-fade-up mb-5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3">
-        <span className="h-7 w-1.5 rounded-sm bg-[#9b1c1c]" aria-hidden="true" />
+        <span className="h-7 w-1.5 rounded-sm bg-[#c81e2b]" aria-hidden="true" />
         <h1 className="text-2xl font-extrabold tracking-tight text-navy">{title}</h1>
       </div>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
@@ -22,7 +22,7 @@ export function Card({ title, children }: { title?: string; children: ReactNode 
     <section className="glass-card animate-fade-up mb-5 p-5 md:p-6">
       {title && (
         <h2 className="mb-4 flex items-center gap-2.5 text-base font-bold tracking-tight text-navy">
-          <span className="h-2 w-2 rounded-full bg-[#9b1c1c]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-[#c81e2b]" aria-hidden="true" />
           {title}
         </h2>
       )}
@@ -217,7 +217,7 @@ export function DatePicker({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-[#e3d3c6] bg-white shadow-2xl shadow-[#2a140f]/20"
           >
-            <div className="flex items-center justify-between bg-[#8c6244] px-3.5 py-2.5 text-white">
+            <div className="flex items-center justify-between bg-[#0f1115] px-3.5 py-2.5 text-white">
               <button type="button" onClick={() => stepMonth(-1)} className="rounded-lg p-1 transition-colors hover:bg-white/15" aria-label="Previous month">
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -243,10 +243,10 @@ export function DatePicker({
                       onClick={() => { setValue(iso); setOpen(false); }}
                       className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold transition-all duration-150 ${
                         isSelected
-                          ? 'bg-[#9b1c1c] text-white font-bold'
+                          ? 'bg-[#c81e2b] text-white font-bold'
                           : isToday
-                            ? 'bg-[#f4e6dc] text-[#7f1d1d] ring-1 ring-[#9b1c1c]/40 hover:bg-[#ead2c1]'
-                            : 'text-[#3e2217] hover:bg-[#faf0e8] hover:text-[#9b1c1c]'
+                            ? 'bg-[#f7f6f2] text-[#c81e2b] ring-1 ring-[#c81e2b]/40 hover:bg-[#e9e6df]'
+                            : 'text-[#14161a] hover:bg-[#f7f6f2] hover:text-[#c81e2b]'
                       }`}
                     >
                       {dayNum}
@@ -296,10 +296,10 @@ export function DataTable<T>({ rows, columns, empty = 'Nothing here yet.', capti
           <input id={id} className="input mb-3 max-w-xs rounded-full pl-4" placeholder="Quick filter table…" value={filter} onChange={(e) => setFilter(e.target.value)} />
         </>
       )}
-      <div className="overflow-x-auto rounded-lg border border-[#e5d7ca]">
+      <div className="overflow-x-auto rounded-[10px] border border-[#e6e4dd]">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-[#f5ece3] text-[11px] uppercase tracking-wider text-[#7a5438]">
+          <thead className="bg-[#f7f6f2] text-[11px] uppercase tracking-wider text-[#5c626d]">
             <tr>
               {columns.map((column, index) => (
                 <th key={column.label} scope="col" className={`px-3.5 py-3 ${column.numeric ? 'text-right' : ''}`}
@@ -450,8 +450,8 @@ export const yesNo = [{ value: 'true', label: 'Active' }, { value: 'false', labe
 
 export function Disclosure({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <details className="group mb-4 overflow-hidden rounded-xl border border-[#e5d7ca] bg-white transition-colors duration-150 hover:border-[#9b1c1c]/50">
-      <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-bold text-[#9b1c1c] transition-colors hover:bg-[#fdf5ee]">
+    <details className="group mb-4 overflow-hidden rounded-[12px] border border-[#e6e4dd] bg-white transition-colors duration-150 hover:border-[#c81e2b]/50">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-bold text-[#c81e2b] transition-colors hover:bg-[#f7f6f2]">
         <span>+ {label}</span>
         <span className="text-xs text-[#7c4a2d] transition-transform duration-200 group-open:rotate-45">✦</span>
       </summary>

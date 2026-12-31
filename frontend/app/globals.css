@@ -1,24 +1,20 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Neat & Clean Flat Red & Light Brown Palette */
-  --color-navy: #5c3d28;
-  --color-navy-light: #7c583c;
-  --color-teal: #9b1c1c;
-  --color-cyan: #b91c1c;
-  --color-violet: #a47551;
-  --color-emerald: #b08562;
-  --color-amber: #b45309;
-  --color-rose: #9b1c1c;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  /* Trendz Comfortz Official Website Palette (trendzcomfortz.in) — Clean Flat Editorial */
+  --color-navy: #0f1115;
+  --color-navy-light: #181b21;
+  --color-teal: #c81e2b;
+  --color-cyan: #a51621;
+  --color-violet: #d9b693;
+  --color-emerald: #34a853;
+  --color-amber: #d9b693;
+  --color-rose: #c81e2b;
+  --font-sans: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.6; }
+  0% { transform: scale(0.95); opacity: 0.55; }
   70% { transform: scale(1.55); opacity: 0; }
   100% { transform: scale(1.55); opacity: 0; }
 }
@@ -35,58 +31,58 @@
 html { scroll-behavior: smooth; }
 
 body {
-  color: #3e2c20;
-  background-color: #faf5ef;
+  color: #14161a;
+  background-color: #f7f6f2;
+  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   @apply antialiased;
 }
 
-:focus-visible { outline: 2px solid #9b1c1c; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #c81e2b; outline-offset: 2px; }
 
 ::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: #f2ebe4; }
-::-webkit-scrollbar-thumb { background: #c7b09d; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #9b1c1c; }
+::-webkit-scrollbar-track { background: #f0eee9; }
+::-webkit-scrollbar-thumb { background: #c9c6be; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #c81e2b; }
 
 @layer components {
   .input {
-    @apply min-h-[42px] w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-[#2f1b14] transition-colors duration-150 placeholder:text-[#a1826d] focus:outline-none disabled:bg-[#f2ebe4] disabled:text-[#8b6f5c];
-    border-color: #dfd0c2;
+    @apply min-h-[42px] w-full rounded-[10px] border bg-white px-3.5 py-2 text-sm text-[#14161a] transition-colors duration-150 placeholder:text-[#8b909a] focus:outline-none disabled:bg-[#f0eee9] disabled:text-[#5c626d];
+    border-color: #dfddd6;
   }
-  .input:hover:not(:disabled) { border-color: #9a7056; }
+  .input:hover:not(:disabled) { border-color: #b7b4ac; }
   .input:focus {
-    border-color: #9b1c1c;
-    box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.12);
+    border-color: #c81e2b;
+    box-shadow: 0 0 0 3px rgba(200, 30, 43, 0.12);
   }
   .form-label {
-    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.06em];
-    color: #8c6244;
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.07em];
+    color: #5c626d;
   }
   .btn {
-    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
-    background-color: #9b1c1c;
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] px-5 py-2 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
+    background-color: #c81e2b;
   }
-  .btn:hover:not(:disabled) { background-color: #7f1d1d; }
+  .btn:hover:not(:disabled) { background-color: #a51621; }
   .btn-secondary {
-    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border bg-white px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-[#fdf5ee] disabled:cursor-not-allowed disabled:opacity-40;
-    border-color: #dfd0c2;
-    color: #3d241b;
+    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[10px] border bg-white px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-[#f7f6f2] disabled:cursor-not-allowed disabled:opacity-40;
+    border-color: #dfddd6;
+    color: #14161a;
   }
   .btn-secondary:hover:not(:disabled) {
-    border-color: #9b1c1c;
-    color: #9b1c1c;
+    border-color: #c81e2b;
+    color: #c81e2b;
   }
   .link {
     @apply font-semibold underline-offset-2 transition-colors hover:underline;
-    color: #9b1c1c;
+    color: #c81e2b;
   }
-  .link:hover { color: #7f1d1d; }
+  .link:hover { color: #a51621; }
   .glass-card {
-    @apply rounded-xl border bg-white transition-shadow duration-200;
-    border-color: #e5d7ca;
-    box-shadow: 0 1px 3px rgba(47, 27, 20, 0.05);
+    @apply rounded-[16px] border bg-white transition-shadow duration-200;
+    border-color: #e6e4dd;
   }
   .glass-card:hover {
-    box-shadow: 0 6px 16px rgba(47, 27, 20, 0.08);
+    box-shadow: 0 6px 18px rgba(15, 17, 21, 0.06);
   }
   .animate-fade-up {
     animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -104,7 +100,7 @@ body {
     animation: flowDash 1.6s linear infinite;
   }
   .skeleton {
-    background-color: #ede3da;
+    background-color: #e9e6df;
     @apply animate-pulse;
   }
 }
