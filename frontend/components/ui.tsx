@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { FormEvent, ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { ApiError, words } from '@/lib/api';
+import { LottieLoader } from './preloader';
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
@@ -44,17 +45,7 @@ export function Alert({ children, tone = 'error' }: { children: ReactNode; tone?
 
 export function Loaded<T>({ state, children }: { state: { data?: T; error?: ApiError; loading: boolean }; children: (data: T) => ReactNode }) {
   if (state.loading) {
-    return (
-      <div role="status" className="space-y-4 p-2">
-        <span className="sr-only">Loading…</span>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-28 rounded-2xl" />
-          ))}
-        </div>
-        <div className="skeleton h-52 rounded-2xl" />
-      </div>
-    );
+    return <LottieLoader />;
   }
   if (state.error) {
     return <Alert>{state.error.status === 403 ? `Permission denied. ${state.error.message}` : state.error.message}</Alert>;
