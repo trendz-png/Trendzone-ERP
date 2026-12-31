@@ -93,12 +93,12 @@ const NAV: NavItem[] = [
 ];
 
 const QUICK_ACTIONS: { href: string; label: string; color: string; permission?: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { href: '/orders/new', label: 'New sales order', color: 'from-cyan-500 to-teal-600', permission: 'sales_orders:create', icon: ShoppingCart },
-  { href: '/quotations/new', label: 'New quotation', color: 'from-violet-500 to-indigo-600', permission: 'quotations:create', icon: FileText },
-  { href: '/leads', label: 'Leads & enquiries', color: 'from-emerald-500 to-teal-600', permission: 'leads:view', icon: Sparkles },
-  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'from-amber-500 to-orange-500', permission: 'requisitions:view', icon: ClipboardList },
-  { href: '/production/work-orders', label: 'Work orders', color: 'from-sky-500 to-blue-600', permission: 'work_orders:view', icon: Factory },
-  { href: '/support', label: 'Support ticket', color: 'from-rose-500 to-pink-600', permission: 'support:view', icon: Headphones },
+  { href: '/orders/new', label: 'New sales order', color: 'from-[#7f1d1d] to-[#b91c1c]', permission: 'sales_orders:create', icon: ShoppingCart },
+  { href: '/quotations/new', label: 'New quotation', color: 'from-[#5c2c18] to-[#8c4a27]', permission: 'quotations:create', icon: FileText },
+  { href: '/leads', label: 'Leads & enquiries', color: 'from-[#9b1c1c] to-[#d9483b]', permission: 'leads:view', icon: Sparkles },
+  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'from-[#78350f] to-[#b45309]', permission: 'requisitions:view', icon: ClipboardList },
+  { href: '/production/work-orders', label: 'Work orders', color: 'from-[#43231a] to-[#7c4a2d]', permission: 'work_orders:view', icon: Factory },
+  { href: '/support', label: 'Support ticket', color: 'from-[#881337] to-[#be123c]', permission: 'support:view', icon: Headphones },
 ];
 
 function GlobalSearch() {
@@ -121,12 +121,12 @@ function GlobalSearch() {
   return (
     <div className="relative min-w-0 flex-1 md:mx-auto md:max-w-lg">
       <label htmlFor="global-search" className="sr-only">Search records</label>
-      <div className={`relative flex items-center rounded-full border bg-slate-50/90 transition-all duration-300 ${focused ? 'border-cyan bg-white shadow-lg shadow-cyan/15 ring-4 ring-cyan/15' : 'border-slate-200/90 hover:border-teal/40'}`}>
-        <SearchIcon className={`ml-3.5 h-4 w-4 shrink-0 transition-colors ${focused ? 'text-cyan' : 'text-slate-400'}`} />
+      <div className={`relative flex items-center rounded-full border bg-[#faf5f0] transition-all duration-300 ${focused ? 'border-[#9b1c1c] bg-white shadow-lg shadow-[#9b1c1c]/15 ring-4 ring-[#9b1c1c]/10' : 'border-[#e3d3c6] hover:border-[#b7795b]'}`}>
+        <SearchIcon className={`ml-3.5 h-4 w-4 shrink-0 transition-colors ${focused ? 'text-[#9b1c1c]' : 'text-[#8b6f5c]'}`} />
         <input
           ref={inputRef}
           id="global-search"
-          className="w-full rounded-full bg-transparent px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+          className="w-full rounded-full bg-transparent px-3 py-2 text-sm text-[#2a140f] placeholder:text-[#a1826d] focus:outline-none"
           placeholder="Search orders, customers, PO numbers, suppliers…"
           value={q}
           onFocus={() => setFocused(true)}
@@ -135,11 +135,11 @@ function GlobalSearch() {
           autoComplete="off"
         />
         {q ? (
-          <button type="button" onClick={() => setQ('')} className="mr-2 rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700" aria-label="Clear search">
+          <button type="button" onClick={() => setQ('')} className="mr-2 rounded-full p-1 text-[#8b6f5c] hover:bg-[#efe2d7] hover:text-[#7f1d1d]" aria-label="Clear search">
             <X className="h-3.5 w-3.5" />
           </button>
         ) : (
-          <kbd className="mr-3 hidden rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline">Ctrl+K</kbd>
+          <kbd className="mr-3 hidden rounded-md border border-[#e3d3c6] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#7c4a2d] sm:inline">Ctrl+K</kbd>
         )}
       </div>
       <AnimatePresence>
@@ -149,20 +149,20 @@ function GlobalSearch() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-2xl shadow-navy/10 backdrop-blur-xl"
+            className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-[#e3d3c6] bg-white/98 p-1.5 shadow-2xl shadow-[#2a140f]/15 backdrop-blur-xl"
           >
             {results.data.map((r) => (
               <li key={r.href}>
-                <Link href={r.href} onClick={() => setQ('')} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50">
+                <Link href={r.href} onClick={() => setQ('')} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-[#fdf3ec]">
                   <span>
-                    <span className="mr-2 rounded-md bg-navy/5 px-1.5 py-0.5 text-[11px] font-semibold text-teal">{r.type}</span>
-                    <strong className="text-navy">{r.ref}</strong>{' '}
-                    <span className="text-slate-500">{r.label}</span>
+                    <span className="mr-2 rounded-md bg-[#f5e7de] px-1.5 py-0.5 text-[11px] font-semibold text-[#9b1c1c]">{r.type}</span>
+                    <strong className="text-[#2a140f]">{r.ref}</strong>{' '}
+                    <span className="text-[#7c4a2d]">{r.label}</span>
                   </span>
                 </Link>
               </li>
             ))}
-            {!results.data.length && <li className="px-3 py-3 text-center text-sm text-slate-500">No matches found.</li>}
+            {!results.data.length && <li className="px-3 py-3 text-center text-sm text-[#8b6f5c]">No matches found.</li>}
           </motion.ul>
         )}
       </AnimatePresence>
@@ -176,18 +176,18 @@ function Notifications() {
   return (
     <details className="relative">
       <summary className="btn-secondary relative cursor-pointer list-none" onClick={state.reload}>
-        <Bell className="h-4 w-4 text-teal" />
+        <Bell className="h-4 w-4 text-[#9b1c1c]" />
         <span>Alerts{unread ? ` (${unread})` : ''}</span>
-        {unread > 0 && <span className="pulse-ring absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-rose" />}
+        {unread > 0 && <span className="pulse-ring absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#b91c1c]" />}
       </summary>
-      <ul className="animate-fade-up absolute right-0 z-30 mt-2 max-h-80 w-72 overflow-auto rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-2xl shadow-navy/10 backdrop-blur-xl">
+      <ul className="animate-fade-up absolute right-0 z-30 mt-2 max-h-80 w-72 overflow-auto rounded-2xl border border-[#e3d3c6] bg-white/98 p-1.5 shadow-2xl shadow-[#2a140f]/15 backdrop-blur-xl">
         {state.data?.map((n) => (
-          <li key={n.id} className="border-b border-slate-100 last:border-0">
-            <Link href={n.link ?? '/'} className={`block rounded-xl px-3 py-2 text-sm transition-colors hover:bg-cyan-50 ${n.read_at ? 'text-slate-500' : 'font-semibold text-navy'}`}
+          <li key={n.id} className="border-b border-[#f2e6dc] last:border-0">
+            <Link href={n.link ?? '/'} className={`block rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-[#fdf3ec] ${n.read_at ? 'text-[#8b6f5c]' : 'font-semibold text-[#2a140f]'}`}
               onClick={() => api(`/notifications/${n.id}/read`, { method: 'POST' }).then(state.reload)}>{n.title}</Link>
           </li>
         ))}
-        {!state.data?.length && <li className="px-3 py-3 text-center text-sm text-slate-500">No notifications.</li>}
+        {!state.data?.length && <li className="px-3 py-3 text-center text-sm text-[#8b6f5c]">No notifications.</li>}
       </ul>
     </details>
   );
@@ -221,7 +221,7 @@ function QuickAddFab({ user }: { user: Me }) {
                   <Link
                     href={action.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center gap-2.5 rounded-full bg-gradient-to-r ${action.color} px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105`}
+                    className={`flex items-center gap-2.5 rounded-full bg-gradient-to-r ${action.color} px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#2a140f]/25 transition-transform hover:scale-105`}
                   >
                     <Icon className="h-4 w-4" />
                     <span>{action.label}</span>
@@ -239,7 +239,7 @@ function QuickAddFab({ user }: { user: Me }) {
         onClick={() => setOpen((v) => !v)}
         aria-label="Quick create new record"
         aria-expanded={open}
-        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-teal via-cyan to-violet text-white shadow-xl shadow-cyan/35 transition-shadow hover:shadow-2xl hover:shadow-violet/40"
+        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#5c1f1a] via-[#9b1c1c] to-[#d9483b] text-white shadow-xl shadow-[#9b1c1c]/40 transition-shadow hover:shadow-2xl hover:shadow-[#7f1d1d]/50"
       >
         <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.2 }}>
           <Plus className="h-6 w-6" />
@@ -272,9 +272,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <nav
                 id="main-nav"
                 aria-label="Main"
-                className={`${open ? 'block' : 'hidden'} shrink-0 bg-gradient-to-b from-navy via-[#0f2b44] to-[#0a1929] p-3 text-white shadow-xl ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
+                className={`${open ? 'block' : 'hidden'} shrink-0 bg-gradient-to-b from-[#2a140f] via-[#3c1d15] to-[#210f0b] p-3 text-white shadow-xl ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
               >
-                <Link href="/" className="mb-4 block rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10 transition-all hover:bg-white/10">
+                <Link href="/" className="mb-4 block rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-[#c9a087]/20 transition-all hover:bg-white/10">
                   <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
                 </Link>
                 <ul className="space-y-0.5 md:max-h-[calc(100vh-110px)] md:overflow-y-auto md:pr-1">
@@ -286,10 +286,10 @@ export function Shell({ children }: { children: ReactNode }) {
                           href={href}
                           aria-current={active ? 'page' : undefined}
                           className={`group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-all duration-200 ${active
-                            ? 'bg-gradient-to-r from-teal to-cyan font-semibold text-white shadow-md shadow-cyan/20'
-                            : 'text-slate-300 hover:translate-x-1 hover:bg-white/10 hover:text-white'}`}
+                            ? 'bg-gradient-to-r from-[#8b1e1e] to-[#c93b2b] font-semibold text-white shadow-md shadow-[#9b1c1c]/35'
+                            : 'text-[#e5d2c5] hover:translate-x-1 hover:bg-white/10 hover:text-white'}`}
                         >
-                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-cyan/70 group-hover:text-cyan'}`} />
+                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-[#d9a282] group-hover:text-[#fca5a5]'}`} />
                           <span className="truncate">{label}</span>
                         </Link>
                       </li>
@@ -298,14 +298,14 @@ export function Shell({ children }: { children: ReactNode }) {
                 </ul>
               </nav>
               <div className="min-w-0 flex-1">
-                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-white/70 bg-white/80 px-4 py-3 shadow-sm shadow-slate-200/50 backdrop-blur-xl">
+                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-[#eadcd0] bg-white/90 px-4 py-3 shadow-sm shadow-[#43231a]/5 backdrop-blur-xl">
                   <button
                     type="button"
                     className="btn-secondary"
                     aria-controls="main-nav"
                     onClick={() => (window.matchMedia('(min-width: 48rem)').matches ? setCollapsed(!collapsed) : setOpen(!open))}
                   >
-                    <Menu className="h-4 w-4 text-navy" />
+                    <Menu className="h-4 w-4 text-[#43231a]" />
                     <span>Menu</span>
                   </button>
                   {!restricted && <GlobalSearch />}
@@ -317,30 +317,30 @@ export function Shell({ children }: { children: ReactNode }) {
                       </Link>
                     )}
                     {!restricted && <Notifications />}
-                    <div className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 py-1 pl-1 pr-3 shadow-sm lg:flex">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-teal to-violet text-xs font-bold text-white">
+                    <div className="hidden items-center gap-2 rounded-full border border-[#e3d3c6] bg-[#faf5f0] py-1 pl-1 pr-3 shadow-sm lg:flex">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-[#7f1d1d] to-[#9a5b32] text-xs font-bold text-white">
                         {initials}
                       </span>
-                      <span className="text-sm font-medium text-navy">{user.fullName}</span>
+                      <span className="text-sm font-medium text-[#2a140f]">{user.fullName}</span>
                     </div>
                     <button
                       type="button"
                       className="btn-secondary"
                       onClick={() => api('/auth/logout', { method: 'POST' }).then(() => window.location.assign('/login'))}
                     >
-                      <LogOut className="h-4 w-4 text-slate-500" />
+                      <LogOut className="h-4 w-4 text-[#7c4a2d]" />
                       <span>Sign out</span>
                     </button>
                   </div>
                 </header>
                 <main id="main" className="p-4 md:p-6">
                   {!!crumbs.length && (
-                    <nav aria-label="Breadcrumb" className="animate-fade-up mb-3 flex flex-wrap items-center gap-1 text-xs font-medium text-slate-500">
+                    <nav aria-label="Breadcrumb" className="animate-fade-up mb-3 flex flex-wrap items-center gap-1 text-xs font-medium text-[#8b6f5c]">
                       <Link href="/" className="link">Home</Link>
                       {crumbs.map((part, i) => (
                         <span key={`${part}-${i}`}> / {i < crumbs.length - 1
                           ? <Link className="link" href={`/${crumbs.slice(0, i + 1).join('/')}`}>{words(part)}</Link>
-                          : <span className="text-navy">{part.length > 20 ? 'Details' : words(part)}</span>}</span>
+                          : <span className="font-semibold text-[#2a140f]">{part.length > 20 ? 'Details' : words(part)}</span>}</span>
                       ))}
                     </nav>
                   )}

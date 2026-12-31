@@ -36,9 +36,10 @@ function NewQuotation() {
     <>
       <PageHeader title="New quotation" />
       <Card>
-        <form onSubmit={submit}>
+        <form onSubmit={submit} className="space-y-5">
           {error && <Alert>{error}</Alert>}
-          <label className="mb-3 block text-sm font-medium">Customer *
+          <label className="block">
+            <span className="form-label">Customer *</span>
             <select className="input" name="customerId" required value={customerId} onChange={(e) => setCustomerId(e.target.value)}>
               <option value="">Select…</option>
               {customers.data?.map((c) => <option key={c.id} value={c.id}>{c.code} — {c.name}</option>)}
@@ -49,8 +50,10 @@ function NewQuotation() {
             { name: 'priceMode', label: 'Prices are', type: 'select', required: true, defaultValue: 'exclusive', options: [{ value: 'exclusive', label: 'Tax exclusive' }, { value: 'inclusive', label: 'Tax inclusive' }] },
             { name: 'terms', label: 'Terms', type: 'textarea' },
           ]} />
-          <div className="mt-4"><LinesEditor lines={lines} onChange={setLines} products={products.data ?? []} priceList={priceList} /></div>
-          <button className="btn mt-4" disabled={busy}>{busy ? 'Saving…' : 'Save quotation'}</button>
+          <LinesEditor lines={lines} onChange={setLines} products={products.data ?? []} priceList={priceList} />
+          <div className="pt-1">
+            <button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save quotation'}</button>
+          </div>
         </form>
       </Card>
     </>
