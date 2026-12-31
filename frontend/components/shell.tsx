@@ -333,12 +333,6 @@ export function Shell({ children }: { children: ReactNode }) {
                   </button>
                   {!restricted && <GlobalSearch />}
                   <div className="ml-auto flex items-center gap-2.5">
-                    {!restricted && user.permissions['sales_orders:create'] && (
-                      <Link href="/orders/new" className="btn hidden sm:inline-flex">
-                        <Plus className="h-4 w-4" />
-                        <span>New order</span>
-                      </Link>
-                    )}
                     {!restricted && <Notifications />}
                     <Link
                       href="/account"
