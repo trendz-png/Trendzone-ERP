@@ -31,7 +31,7 @@ export const config = {
   webOrigin: required('WEB_ORIGIN', 'http://localhost:3100'),
   sessionHours: Number(env.SESSION_HOURS ?? 8),
   sessionIdleMinutes: Number(env.SESSION_IDLE_MINUTES ?? 30),
-  requirePrivilegedMfa: production || env.REQUIRE_PRIVILEGED_MFA === 'true',
+  requirePrivilegedMfa: env.REQUIRE_PRIVILEGED_MFA === 'false' ? false : (production || env.REQUIRE_PRIVILEGED_MFA === 'true'),
   requireValidatedTax: production || env.REQUIRE_VALIDATED_TAX === 'true',
   storageDriver,
   storageDir: resolve(env.STORAGE_DIR ?? '.data/files'),
