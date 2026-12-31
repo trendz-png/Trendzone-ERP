@@ -1,9 +1,17 @@
 'use client';
 
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Bell, Boxes, Building2, CalendarDays, CheckCircle2, ClipboardCheck, ClipboardList,
+  Compass, Factory, FileSpreadsheet, FileText, Globe, Handshake, Headphones,
+  KanbanSquare, LayoutDashboard, LogOut, Menu, PackageCheck, Plus, Receipt,
+  Search as SearchIcon, Shield, ShoppingCart, Sparkles, Store, Truck, UserCheck,
+  UserCircle2, Users, Wallet, Wrench, X,
+} from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useRef, useState } from 'react';
 import { api, useData, words } from '@/lib/api';
 import { Loaded } from './ui';
 
@@ -26,81 +34,138 @@ export const useCan = () => {
   return (permission: string) => !!me.permissions[permission];
 };
 
-const NAV: [string, string, string?][] = [
-  ['/', 'Dashboard'],
-  ['/leads', 'Leads', 'leads:view'],
-  ['/customers', 'Customers', 'customers:view'],
-  ['/quotations', 'Quotations', 'quotations:view'],
-  ['/orders', 'Sales orders', 'sales_orders:view'],
-  ['/approvals', 'Approvals', 'sales_orders:approve'],
-  ['/fulfilment', 'Availability', 'fulfilment:view'],
-  ['/suppliers', 'Suppliers', 'suppliers:view'],
-  ['/bom', 'BOMs', 'boms:view'],
-  ['/purchasing/requisitions', 'Requisitions', 'requisitions:view'],
-  ['/purchasing/rfqs', 'RFQs & quotes', 'rfqs:view'],
-  ['/purchasing/orders', 'Purchase orders', 'purchase_orders:view'],
-  ['/purchasing/approvals', 'Purchase approvals', 'purchase_orders:approve'],
-  ['/purchasing/receipts', 'Goods receipts', 'receipts:view'],
-  ['/purchasing/inspections', 'Incoming QC', 'inspections:view'],
-  ['/purchasing/returns', 'Supplier returns', 'supplier_returns:view'],
-  ['/purchasing/invoices', 'Supplier invoices', 'supplier_invoices:view'],
-  ['/purchasing/reports', 'Reports', 'stock:view'],
-  ['/production', 'Production dashboard', 'work_orders:view'],
-  ['/production/work-orders', 'Work orders', 'work_orders:view'],
-  ['/production/kanban', 'Production Kanban', 'work_orders:view'],
-  ['/production/calendar', 'Production calendar', 'work_orders:view'],
-  ['/production/machines', 'Machines & downtime', 'machines:view'],
-  ['/production/qc', 'Final QC & release', 'final_qc:view'],
-  ['/production/checklists', 'QC checklists', 'qc_checklists:view'],
-  ['/inventory', 'Inventory & ledger', 'stock:view'],
-  ['/inventory/reorder', 'Reorder alerts', 'stock:view'],
-  ['/inventory/transfers', 'Stock transfers', 'stock:view'],
-  ['/inventory/adjustments', 'Adjustments & counts', 'stock:view'],
-  ['/dispatch', 'Packing & dispatch', 'packing:view'],
-  ['/dispatch/returns', 'Sales returns', 'sales_returns:view'],
-  ['/finance', 'Finance & reports', 'reports_fin:view'],
-  ['/finance/invoices', 'Sales billing', 'sales_invoices:view'],
-  ['/finance/receipts', 'Collections (AR)', 'receipts_ar:view'],
-  ['/finance/payables', 'Payables (AP)', 'payables:view'],
-  ['/finance/accounting', 'Accounting & GL', 'accounting:view'],
-  ['/hr', 'Employees (HR)', 'hr_employees:view'],
-  ['/hr/attendance', 'Attendance & shifts', 'hr_attendance:view'],
-  ['/hr/leave', 'Leave', 'hr_leave:view'],
-  ['/hr/payroll', 'Payroll & statutory', 'hr_payroll:view'],
-  ['/hr/recruitment', 'Recruitment', 'hr_recruitment:view'],
-  ['/hr/self-service', 'My HR self-service'],
-  ['/cms', 'CMS & publishing', 'cms:view'],
-  ['/support', 'Support tickets', 'support:view'],
-  ['/portals', 'Portal access', 'portals:view'],
-  ['/portal/customer', 'Customer portal'],
-  ['/portal/dealer', 'Dealer portal'],
-  ['/portal/supplier', 'Supplier portal'],
-  ['/site', 'Public website'],
-  ['/products', 'Products & tax', 'masters:view'],
-  ['/admin', 'Administration', 'admin:view'],
-  ['/audit', 'Audit trail', 'audit:view'],
-  ['/account', 'My account'],
+type NavItem = [string, string, React.ComponentType<{ className?: string }>, string?];
+
+const NAV: NavItem[] = [
+  ['/', 'Dashboard', LayoutDashboard],
+  ['/leads', 'Leads', Sparkles, 'leads:view'],
+  ['/customers', 'Customers', Users, 'customers:view'],
+  ['/quotations', 'Quotations', FileText, 'quotations:view'],
+  ['/orders', 'Sales orders', ShoppingCart, 'sales_orders:view'],
+  ['/approvals', 'Approvals', CheckCircle2, 'sales_orders:approve'],
+  ['/fulfilment', 'Availability', Boxes, 'fulfilment:view'],
+  ['/suppliers', 'Suppliers', Handshake, 'suppliers:view'],
+  ['/bom', 'BOMs', FileSpreadsheet, 'boms:view'],
+  ['/purchasing/requisitions', 'Requisitions', ClipboardList, 'requisitions:view'],
+  ['/purchasing/rfqs', 'RFQs & quotes', Compass, 'rfqs:view'],
+  ['/purchasing/orders', 'Purchase orders', ShoppingCart, 'purchase_orders:view'],
+  ['/purchasing/approvals', 'Purchase approvals', CheckCircle2, 'purchase_orders:approve'],
+  ['/purchasing/receipts', 'Goods receipts', PackageCheck, 'receipts:view'],
+  ['/purchasing/inspections', 'Incoming QC', ClipboardCheck, 'inspections:view'],
+  ['/purchasing/returns', 'Supplier returns', Truck, 'supplier_returns:view'],
+  ['/purchasing/invoices', 'Supplier invoices', Receipt, 'supplier_invoices:view'],
+  ['/purchasing/reports', 'Reports', FileSpreadsheet, 'stock:view'],
+  ['/production', 'Production dashboard', Factory, 'work_orders:view'],
+  ['/production/work-orders', 'Work orders', ClipboardList, 'work_orders:view'],
+  ['/production/kanban', 'Production Kanban', KanbanSquare, 'work_orders:view'],
+  ['/production/calendar', 'Production calendar', CalendarDays, 'work_orders:view'],
+  ['/production/machines', 'Machines & downtime', Wrench, 'machines:view'],
+  ['/production/qc', 'Final QC & release', ClipboardCheck, 'final_qc:view'],
+  ['/production/checklists', 'QC checklists', CheckCircle2, 'qc_checklists:view'],
+  ['/inventory', 'Inventory & ledger', Boxes, 'stock:view'],
+  ['/inventory/reorder', 'Reorder alerts', Bell, 'stock:view'],
+  ['/inventory/transfers', 'Stock transfers', Truck, 'stock:view'],
+  ['/inventory/adjustments', 'Adjustments & counts', ClipboardCheck, 'stock:view'],
+  ['/dispatch', 'Packing & dispatch', Truck, 'packing:view'],
+  ['/dispatch/returns', 'Sales returns', PackageCheck, 'sales_returns:view'],
+  ['/finance', 'Finance & reports', Wallet, 'reports_fin:view'],
+  ['/finance/invoices', 'Sales billing', Receipt, 'sales_invoices:view'],
+  ['/finance/receipts', 'Collections (AR)', Wallet, 'receipts_ar:view'],
+  ['/finance/payables', 'Payables (AP)', FileSpreadsheet, 'payables:view'],
+  ['/finance/accounting', 'Accounting & GL', Building2, 'accounting:view'],
+  ['/hr', 'Employees (HR)', Users, 'hr_employees:view'],
+  ['/hr/attendance', 'Attendance & shifts', CalendarDays, 'hr_attendance:view'],
+  ['/hr/leave', 'Leave', UserCheck, 'hr_leave:view'],
+  ['/hr/payroll', 'Payroll & statutory', Wallet, 'hr_payroll:view'],
+  ['/hr/recruitment', 'Recruitment', Sparkles, 'hr_recruitment:view'],
+  ['/hr/self-service', 'My HR self-service', UserCircle2],
+  ['/cms', 'CMS & publishing', Globe, 'cms:view'],
+  ['/support', 'Support tickets', Headphones, 'support:view'],
+  ['/portals', 'Portal access', Shield, 'portals:view'],
+  ['/portal/customer', 'Customer portal', Store],
+  ['/portal/dealer', 'Dealer portal', Handshake],
+  ['/portal/supplier', 'Supplier portal', Truck],
+  ['/site', 'Public website', Globe],
+  ['/products', 'Products & tax', Boxes, 'masters:view'],
+  ['/admin', 'Administration', Shield, 'admin:view'],
+  ['/audit', 'Audit trail', Shield, 'audit:view'],
+  ['/account', 'My account', UserCircle2],
 ];
 
-function Search() {
+const QUICK_ACTIONS: { href: string; label: string; color: string; permission?: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { href: '/orders/new', label: 'New sales order', color: 'from-cyan-500 to-teal-600', permission: 'sales_orders:create', icon: ShoppingCart },
+  { href: '/quotations/new', label: 'New quotation', color: 'from-violet-500 to-indigo-600', permission: 'quotations:create', icon: FileText },
+  { href: '/leads', label: 'Leads & enquiries', color: 'from-emerald-500 to-teal-600', permission: 'leads:view', icon: Sparkles },
+  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'from-amber-500 to-orange-500', permission: 'requisitions:view', icon: ClipboardList },
+  { href: '/production/work-orders', label: 'Work orders', color: 'from-sky-500 to-blue-600', permission: 'work_orders:view', icon: Factory },
+  { href: '/support', label: 'Support ticket', color: 'from-rose-500 to-pink-600', permission: 'support:view', icon: Headphones },
+];
+
+function GlobalSearch() {
   const [q, setQ] = useState('');
+  const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const results = useData<any[]>(q.trim().length >= 2 ? `/search?q=${encodeURIComponent(q.trim())}` : null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
-    <div className="relative min-w-0 flex-1 md:max-w-md">
+    <div className="relative min-w-0 flex-1 md:mx-auto md:max-w-lg">
       <label htmlFor="global-search" className="sr-only">Search records</label>
-      <input id="global-search" className="input" placeholder="Search customers, orders, PO numbers…" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
-      {q.trim().length >= 2 && results.data && (
-        <ul className="absolute z-20 mt-1 max-h-80 w-full overflow-auto rounded-md border border-slate-200 bg-white shadow-lg">
-          {results.data.map((r) => (
-            <li key={r.href}>
-              <Link href={r.href} onClick={() => setQ('')} className="block px-3 py-2 text-sm hover:bg-slate-100">
-                <span className="text-slate-500">{r.type}</span> <strong>{r.ref}</strong> {r.label}
-              </Link>
-            </li>
-          ))}
-          {!results.data.length && <li className="px-3 py-2 text-sm text-slate-500">No matches.</li>}
-        </ul>
-      )}
+      <div className={`relative flex items-center rounded-full border bg-slate-50/90 transition-all duration-300 ${focused ? 'border-cyan bg-white shadow-lg shadow-cyan/15 ring-4 ring-cyan/15' : 'border-slate-200/90 hover:border-teal/40'}`}>
+        <SearchIcon className={`ml-3.5 h-4 w-4 shrink-0 transition-colors ${focused ? 'text-cyan' : 'text-slate-400'}`} />
+        <input
+          ref={inputRef}
+          id="global-search"
+          className="w-full rounded-full bg-transparent px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+          placeholder="Search orders, customers, PO numbers, suppliers…"
+          value={q}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setTimeout(() => setFocused(false), 180)}
+          onChange={(e) => setQ(e.target.value)}
+          autoComplete="off"
+        />
+        {q ? (
+          <button type="button" onClick={() => setQ('')} className="mr-2 rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700" aria-label="Clear search">
+            <X className="h-3.5 w-3.5" />
+          </button>
+        ) : (
+          <kbd className="mr-3 hidden rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline">Ctrl+K</kbd>
+        )}
+      </div>
+      <AnimatePresence>
+        {q.trim().length >= 2 && results.data && (
+          <motion.ul
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+            className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-2xl shadow-navy/10 backdrop-blur-xl"
+          >
+            {results.data.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} onClick={() => setQ('')} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-gradient-to-r hover:from-cyan-50 hover:to-teal-50">
+                  <span>
+                    <span className="mr-2 rounded-md bg-navy/5 px-1.5 py-0.5 text-[11px] font-semibold text-teal">{r.type}</span>
+                    <strong className="text-navy">{r.ref}</strong>{' '}
+                    <span className="text-slate-500">{r.label}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+            {!results.data.length && <li className="px-3 py-3 text-center text-sm text-slate-500">No matches found.</li>}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -110,17 +175,77 @@ function Notifications() {
   const unread = state.data?.filter((n) => !n.read_at).length ?? 0;
   return (
     <details className="relative">
-      <summary className="btn-secondary cursor-pointer list-none" onClick={state.reload}>Alerts{unread ? ` (${unread})` : ''}</summary>
-      <ul className="absolute right-0 z-20 mt-1 max-h-80 w-72 overflow-auto rounded-md border border-slate-200 bg-white shadow-lg">
+      <summary className="btn-secondary relative cursor-pointer list-none" onClick={state.reload}>
+        <Bell className="h-4 w-4 text-teal" />
+        <span>Alerts{unread ? ` (${unread})` : ''}</span>
+        {unread > 0 && <span className="pulse-ring absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-rose" />}
+      </summary>
+      <ul className="animate-fade-up absolute right-0 z-30 mt-2 max-h-80 w-72 overflow-auto rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-2xl shadow-navy/10 backdrop-blur-xl">
         {state.data?.map((n) => (
-          <li key={n.id} className="border-b border-slate-100">
-            <Link href={n.link ?? '/'} className={`block px-3 py-2 text-sm hover:bg-slate-100 ${n.read_at ? 'text-slate-500' : 'font-semibold'}`}
+          <li key={n.id} className="border-b border-slate-100 last:border-0">
+            <Link href={n.link ?? '/'} className={`block rounded-xl px-3 py-2 text-sm transition-colors hover:bg-cyan-50 ${n.read_at ? 'text-slate-500' : 'font-semibold text-navy'}`}
               onClick={() => api(`/notifications/${n.id}/read`, { method: 'POST' }).then(state.reload)}>{n.title}</Link>
           </li>
         ))}
-        {!state.data?.length && <li className="px-3 py-2 text-sm text-slate-500">No notifications.</li>}
+        {!state.data?.length && <li className="px-3 py-3 text-center text-sm text-slate-500">No notifications.</li>}
       </ul>
     </details>
+  );
+}
+
+function QuickAddFab({ user }: { user: Me }) {
+  const [open, setOpen] = useState(false);
+  const actions = QUICK_ACTIONS.filter((a) => !a.permission || user.permissions[a.permission]);
+  if (!actions.length) return null;
+
+  return (
+    <div className="no-print fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            className="flex flex-col items-end gap-2"
+          >
+            {actions.map((action, idx) => {
+              const Icon = action.icon;
+              return (
+                <motion.div
+                  key={action.href}
+                  initial={{ opacity: 0, x: 24, scale: 0.85 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 16, scale: 0.85 }}
+                  transition={{ delay: idx * 0.04, type: 'spring', stiffness: 360, damping: 24 }}
+                >
+                  <Link
+                    href={action.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center gap-2.5 rounded-full bg-gradient-to-r ${action.color} px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{action.label}</span>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <motion.button
+        type="button"
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Quick create new record"
+        aria-expanded={open}
+        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-teal via-cyan to-violet text-white shadow-xl shadow-cyan/35 transition-shadow hover:shadow-2xl hover:shadow-violet/40"
+      >
+        <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.2 }}>
+          <Plus className="h-6 w-6" />
+        </motion.span>
+      </motion.button>
+    </div>
   );
 }
 
@@ -138,54 +263,102 @@ export function Shell({ children }: { children: ReactNode }) {
   const crumbs = path.split('/').filter(Boolean);
   return (
     <Loaded state={me}>
-      {(user) => (
-        <MeContext.Provider value={user}>
-          <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-2">Skip to content</a>
-          <div className="min-h-screen md:flex">
-            <nav id="main-nav" aria-label="Main" className={`${open ? 'block' : 'hidden'} shrink-0 bg-navy p-3 text-white ${collapsed ? 'md:hidden' : 'md:block md:w-56'}`}>
-              <Link href="/" className="mb-3 block px-3 py-2">
-                <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
-              </Link>
-              <ul>
-                {NAV.filter(([, , permission]) => !permission || user.permissions[permission]).map(([href, label]) => {
-                  const active = href === '/' ? path === '/' : path.startsWith(href);
-                  return (
-                    <li key={href}>
-                      <Link href={href} aria-current={active ? 'page' : undefined} className={`block rounded-md px-3 py-2 text-sm ${active ? 'bg-teal font-semibold' : 'hover:bg-white/10'}`}>{label}</Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-            <div className="min-w-0 flex-1">
-              <header className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white p-3">
-                <button type="button" className="btn-secondary" aria-controls="main-nav"
-                  onClick={() => (window.matchMedia('(min-width: 48rem)').matches ? setCollapsed(!collapsed) : setOpen(!open))}>Menu</button>
-                {!restricted && <Search />}
-                <div className="ml-auto flex items-center gap-2">
-                  {!restricted && <Notifications />}
-                  <span className="hidden text-sm lg:inline">{user.fullName}</span>
-                  <button type="button" className="btn-secondary" onClick={() => api('/auth/logout', { method: 'POST' }).then(() => window.location.assign('/login'))}>Sign out</button>
-                </div>
-              </header>
-              <main id="main" className="p-4">
-                {!!crumbs.length && (
-                  <nav aria-label="Breadcrumb" className="mb-2 text-xs text-slate-500">
-                    <Link href="/" className="link">Home</Link>
-                    {crumbs.map((part, i) => (
-                      <span key={part}> / {i < crumbs.length - 1
-                        ? <Link className="link" href={`/${crumbs.slice(0, i + 1).join('/')}`}>{words(part)}</Link>
-                        : part.length > 20 ? 'Details' : words(part)}</span>
-                    ))}
-                  </nav>
-                )}
-                {/* Keyed by route so moving between records never keeps the previous record's form state. */}
-                <div key={path}>{restricted && path !== '/account' ? null : children}</div>
-              </main>
+      {(user) => {
+        const initials = (user.fullName || user.email || 'U').split(/\s+/).map((s) => s[0]).join('').slice(0, 2).toUpperCase();
+        return (
+          <MeContext.Provider value={user}>
+            <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-2">Skip to content</a>
+            <div className="min-h-screen md:flex">
+              <nav
+                id="main-nav"
+                aria-label="Main"
+                className={`${open ? 'block' : 'hidden'} shrink-0 bg-gradient-to-b from-navy via-[#0f2b44] to-[#0a1929] p-3 text-white shadow-xl ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
+              >
+                <Link href="/" className="mb-4 block rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10 transition-all hover:bg-white/10">
+                  <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
+                </Link>
+                <ul className="space-y-0.5 md:max-h-[calc(100vh-110px)] md:overflow-y-auto md:pr-1">
+                  {NAV.filter(([, , , permission]) => !permission || user.permissions[permission]).map(([href, label, Icon]) => {
+                    const active = href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+                    return (
+                      <li key={href}>
+                        <Link
+                          href={href}
+                          aria-current={active ? 'page' : undefined}
+                          className={`group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-all duration-200 ${active
+                            ? 'bg-gradient-to-r from-teal to-cyan font-semibold text-white shadow-md shadow-cyan/20'
+                            : 'text-slate-300 hover:translate-x-1 hover:bg-white/10 hover:text-white'}`}
+                        >
+                          <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-cyan/70 group-hover:text-cyan'}`} />
+                          <span className="truncate">{label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+              <div className="min-w-0 flex-1">
+                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-white/70 bg-white/80 px-4 py-3 shadow-sm shadow-slate-200/50 backdrop-blur-xl">
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    aria-controls="main-nav"
+                    onClick={() => (window.matchMedia('(min-width: 48rem)').matches ? setCollapsed(!collapsed) : setOpen(!open))}
+                  >
+                    <Menu className="h-4 w-4 text-navy" />
+                    <span>Menu</span>
+                  </button>
+                  {!restricted && <GlobalSearch />}
+                  <div className="ml-auto flex items-center gap-2">
+                    {!restricted && user.permissions['sales_orders:create'] && (
+                      <Link href="/orders/new" className="btn hidden sm:inline-flex">
+                        <Plus className="h-4 w-4" />
+                        <span>New order</span>
+                      </Link>
+                    )}
+                    {!restricted && <Notifications />}
+                    <div className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 py-1 pl-1 pr-3 shadow-sm lg:flex">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-teal to-violet text-xs font-bold text-white">
+                        {initials}
+                      </span>
+                      <span className="text-sm font-medium text-navy">{user.fullName}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => api('/auth/logout', { method: 'POST' }).then(() => window.location.assign('/login'))}
+                    >
+                      <LogOut className="h-4 w-4 text-slate-500" />
+                      <span>Sign out</span>
+                    </button>
+                  </div>
+                </header>
+                <main id="main" className="p-4 md:p-6">
+                  {!!crumbs.length && (
+                    <nav aria-label="Breadcrumb" className="animate-fade-up mb-3 flex flex-wrap items-center gap-1 text-xs font-medium text-slate-500">
+                      <Link href="/" className="link">Home</Link>
+                      {crumbs.map((part, i) => (
+                        <span key={`${part}-${i}`}> / {i < crumbs.length - 1
+                          ? <Link className="link" href={`/${crumbs.slice(0, i + 1).join('/')}`}>{words(part)}</Link>
+                          : <span className="text-navy">{part.length > 20 ? 'Details' : words(part)}</span>}</span>
+                      ))}
+                    </nav>
+                  )}
+                  <motion.div
+                    key={path}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {restricted && path !== '/account' ? null : children}
+                  </motion.div>
+                </main>
+              </div>
+              {!restricted && <QuickAddFab user={user} />}
             </div>
-          </div>
-        </MeContext.Provider>
-      )}
+          </MeContext.Provider>
+        );
+      }}
     </Loaded>
   );
 }
