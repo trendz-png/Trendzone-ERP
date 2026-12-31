@@ -176,10 +176,14 @@ function Notifications() {
   const unread = state.data?.filter((n) => !n.read_at).length ?? 0;
   return (
     <details className="relative">
-      <summary className="btn-secondary relative cursor-pointer list-none" onClick={state.reload}>
-        <Bell className="h-4 w-4 text-[#9b1c1c]" />
-        <span>Alerts{unread ? ` (${unread})` : ''}</span>
-        {unread > 0 && <span className="pulse-ring absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#b91c1c]" />}
+      <summary
+        aria-label={unread ? `Alerts (${unread} unread)` : 'Alerts'}
+        title={unread ? `Alerts (${unread} unread)` : 'Alerts'}
+        className="relative flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-[#dfddd6] bg-white text-[#14161a] transition-colors hover:border-[#c81e2b] hover:text-[#c81e2b]"
+        onClick={state.reload}
+      >
+        <Bell className="h-4 w-4 text-[#c81e2b]" />
+        {unread > 0 && <span className="pulse-ring absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#c81e2b]" />}
       </summary>
       <ul className="animate-fade-up absolute right-0 z-30 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-[#dfd0c2] bg-white p-1.5 shadow-lg">
         {state.data?.map((n) => (
@@ -336,12 +340,11 @@ export function Shell({ children }: { children: ReactNode }) {
                     {!restricted && <Notifications />}
                     <Link
                       href="/account"
-                      className="flex items-center gap-2 rounded-full border border-[#dfddd6] bg-[#f7f6f2] py-1 pl-1 pr-3 text-sm font-semibold text-[#14161a] transition-colors hover:border-[#c81e2b] hover:bg-white"
+                      aria-label={user.fullName}
+                      title={user.fullName}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c81e2b] text-xs font-bold text-white transition-transform hover:scale-105 hover:bg-[#a51621]"
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c81e2b] text-xs font-bold text-white">
-                        {initials}
-                      </span>
-                      <span className="hidden sm:inline">{user.fullName}</span>
+                      {initials}
                     </Link>
                   </div>
                 </header>
