@@ -515,7 +515,8 @@ export class FinanceController {
       buyerDtls: { name: inv.customer_name, gstin: inv.customer_gstin ?? null },
       itemList: lines.map((l: any) => ({
         slNo: String(l.line_no), hsnCd: l.hsn_code ?? null, qty: l.quantity, unitPrice: l.unit_price,
-        totAmt: l.line_total, gstRt: l.gst_rate ?? null,
+        totAmt: l.net_amount,
+        gstRt: Number(l.igst_rate || 0) > 0 ? l.igst_rate : String(Number(l.cgst_rate || 0) + Number(l.sgst_rate || 0)),
       })),
       valDtls: { totInvVal: inv.total, taxableAmt: inv.subtotal ?? null, taxAmt: inv.tax_total ?? null },
     };
@@ -525,9 +526,10 @@ export class FinanceController {
   @Get('reports/export-accounting')
   async exportAccounting() {
     const entries = await rows(pool,
-      `SELECT je.entry_no, je.entry_date, je.source_type, je.narration, a.code AS account_code, a.name AS account_name, jl.debit, jl.credit
+      `SELECT je.number AS entry_no, je.entry_date, je.reference_type AS source_type, je.memo AS narration,
+              a.code AS account_code, a.name AS account_name, jl.debit, jl.credit
          FROM journal_entries je
-         JOIN journal_lines jl ON jl.entry_id = je.id
+         JOIN journal_lines jl ON jl.journal_entry_id = je.id
          JOIN accounts a ON a.id = jl.account_id
         ORDER BY je.created_at DESC, a.code LIMIT 5000`);
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;

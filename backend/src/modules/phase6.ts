@@ -347,8 +347,8 @@ export class SupplierPortalController {
       `SELECT r.id, r.number, r.due_date, r.status, rs.status AS response_status FROM rfq_suppliers rs JOIN rfqs r ON r.id = rs.rfq_id WHERE rs.supplier_id = $1 ORDER BY r.created_at DESC`, [m.supplier_id]);
     const pos = await rows(pool, `SELECT id, number, status, total, created_at FROM purchase_orders WHERE supplier_id = $1 AND status IN ('issued','partially_received','received','closed') ORDER BY created_at DESC`, [m.supplier_id]);
     const grns = await rows(pool,
-      `SELECT g.id, g.number, g.status, g.received_date, po.number AS po_number
-         FROM grns g JOIN purchase_orders po ON po.id = g.po_id
+      `SELECT g.id, g.number, g.status, g.received_on AS received_date, po.number AS po_number
+         FROM grns g JOIN purchase_orders po ON po.id = g.purchase_order_id
         WHERE po.supplier_id = $1 ORDER BY g.created_at DESC LIMIT 100`, [m.supplier_id]);
     const invoices = await rows(pool, `SELECT id, number, supplier_invoice_no, billed_total, status, due_date FROM supplier_invoices WHERE supplier_id = $1 ORDER BY created_at DESC`, [m.supplier_id]);
     return { supplier, rfqs, purchaseOrders: pos, grns, invoices };
