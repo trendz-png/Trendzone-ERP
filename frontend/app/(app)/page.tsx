@@ -282,20 +282,48 @@ export default function Dashboard() {
                 </div>
               )}
 
-              {/* Unified All-Records Summary Table */}
-              <Card title="All Modules Record Summary">
-                <DataTable
-                  caption="All modules summary"
-                  rows={summaryRows}
-                  empty="No modules available."
-                  columns={[
-                    { label: 'Module', value: (r) => r.module, render: (r) => <Link href={r.href} className="link">{r.module}</Link> },
-                    { label: 'Records', value: (r) => r.records, numeric: true },
-                    { label: 'Total Qty', value: (r) => r.qty ?? 0, render: (r) => (r.qty !== null ? r.qty.toLocaleString('en-IN') : '—'), numeric: true },
-                    { label: 'Total Value', value: (r) => r.value ?? 0, render: (r) => (r.value !== null ? money(r.value) : '—'), numeric: true },
-                  ]}
-                />
-              </Card>
+              {/* Unified All-Modules Record Summary Cards */}
+              <section className="space-y-3">
+                <h2 className="flex items-center gap-2 text-base font-bold tracking-tight text-[#14161a]">
+                  <span className="h-2 w-2 rounded-full bg-[#c81e2b]" aria-hidden="true" />
+                  All Modules Record Summary
+                </h2>
+                <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {summaryRows.map((r, idx) => (
+                    <motion.div
+                      key={r.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: idx * 0.03, duration: 0.28 }}
+                      whileHover={{ y: -2 }}
+                    >
+                      <Link
+                        href={r.href}
+                        className="group flex h-full flex-col justify-between rounded-[14px] border border-[#e6e4dd] bg-white p-4 transition-all hover:border-[#c81e2b]/50 hover:shadow-md"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="text-sm font-bold text-[#14161a] group-hover:text-[#c81e2b]">{r.module}</h3>
+                          <ArrowRight className="h-4 w-4 shrink-0 text-[#5c626d] transition-transform group-hover:translate-x-0.5 group-hover:text-[#c81e2b]" />
+                        </div>
+                        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#f0eee9] pt-3">
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#5c626d]">Records</p>
+                            <p className="mt-0.5 text-lg font-extrabold text-[#14161a] tabular-nums">{r.records.toLocaleString('en-IN')}</p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#5c626d]">Total Qty</p>
+                            <p className="mt-0.5 text-lg font-extrabold text-[#14161a] tabular-nums">{r.qty !== null ? r.qty.toLocaleString('en-IN') : '—'}</p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#5c626d]">Value</p>
+                            <p className="mt-0.5 truncate text-sm font-extrabold text-[#c81e2b] tabular-nums">{r.value !== null ? money(r.value) : '—'}</p>
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
+              </section>
 
               {/* Detailed Breakdown Tables (Only for modules that have records) */}
               {visibleModules.some((m) => (data[m.key] ?? []).length > 0) && (
