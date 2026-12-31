@@ -93,12 +93,12 @@ const NAV: NavItem[] = [
 ];
 
 const QUICK_ACTIONS: { href: string; label: string; color: string; permission?: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { href: '/orders/new', label: 'New sales order', color: 'from-[#7f1d1d] to-[#b91c1c]', permission: 'sales_orders:create', icon: ShoppingCart },
-  { href: '/quotations/new', label: 'New quotation', color: 'from-[#5c2c18] to-[#8c4a27]', permission: 'quotations:create', icon: FileText },
-  { href: '/leads', label: 'Leads & enquiries', color: 'from-[#9b1c1c] to-[#d9483b]', permission: 'leads:view', icon: Sparkles },
-  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'from-[#78350f] to-[#b45309]', permission: 'requisitions:view', icon: ClipboardList },
-  { href: '/production/work-orders', label: 'Work orders', color: 'from-[#43231a] to-[#7c4a2d]', permission: 'work_orders:view', icon: Factory },
-  { href: '/support', label: 'Support ticket', color: 'from-[#881337] to-[#be123c]', permission: 'support:view', icon: Headphones },
+  { href: '/orders/new', label: 'New sales order', color: 'bg-[#9b1c1c] hover:bg-[#7f1d1d]', permission: 'sales_orders:create', icon: ShoppingCart },
+  { href: '/quotations/new', label: 'New quotation', color: 'bg-[#6b442a] hover:bg-[#52331f]', permission: 'quotations:create', icon: FileText },
+  { href: '/leads', label: 'Leads & enquiries', color: 'bg-[#7f1d1d] hover:bg-[#641616]', permission: 'leads:view', icon: Sparkles },
+  { href: '/purchasing/requisitions', label: 'Requisitions', color: 'bg-[#8a4f26] hover:bg-[#6d3d1d]', permission: 'requisitions:view', icon: ClipboardList },
+  { href: '/production/work-orders', label: 'Work orders', color: 'bg-[#3e251c] hover:bg-[#2f1b14]', permission: 'work_orders:view', icon: Factory },
+  { href: '/support', label: 'Support ticket', color: 'bg-[#881337] hover:bg-[#6d0f2b]', permission: 'support:view', icon: Headphones },
 ];
 
 function GlobalSearch() {
@@ -149,7 +149,7 @@ function GlobalSearch() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-[#e3d3c6] bg-white/98 p-1.5 shadow-2xl shadow-[#2a140f]/15 backdrop-blur-xl"
+            className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-xl border border-[#dfd0c2] bg-white p-1.5 shadow-lg"
           >
             {results.data.map((r) => (
               <li key={r.href}>
@@ -180,7 +180,7 @@ function Notifications() {
         <span>Alerts{unread ? ` (${unread})` : ''}</span>
         {unread > 0 && <span className="pulse-ring absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#b91c1c]" />}
       </summary>
-      <ul className="animate-fade-up absolute right-0 z-30 mt-2 max-h-80 w-72 overflow-auto rounded-2xl border border-[#e3d3c6] bg-white/98 p-1.5 shadow-2xl shadow-[#2a140f]/15 backdrop-blur-xl">
+      <ul className="animate-fade-up absolute right-0 z-30 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-[#dfd0c2] bg-white p-1.5 shadow-lg">
         {state.data?.map((n) => (
           <li key={n.id} className="border-b border-[#f2e6dc] last:border-0">
             <Link href={n.link ?? '/'} className={`block rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-[#fdf3ec] ${n.read_at ? 'text-[#8b6f5c]' : 'font-semibold text-[#2a140f]'}`}
@@ -221,7 +221,7 @@ function QuickAddFab({ user }: { user: Me }) {
                   <Link
                     href={action.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center gap-2.5 rounded-full bg-gradient-to-r ${action.color} px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#2a140f]/25 transition-transform hover:scale-105`}
+                    className={`flex items-center gap-2.5 rounded-lg ${action.color} px-4 py-2 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105`}
                   >
                     <Icon className="h-4 w-4" />
                     <span>{action.label}</span>
@@ -239,7 +239,7 @@ function QuickAddFab({ user }: { user: Me }) {
         onClick={() => setOpen((v) => !v)}
         aria-label="Quick create new record"
         aria-expanded={open}
-        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#5c1f1a] via-[#9b1c1c] to-[#d9483b] text-white shadow-xl shadow-[#9b1c1c]/40 transition-shadow hover:shadow-2xl hover:shadow-[#7f1d1d]/50"
+        className="pulse-ring relative flex h-14 w-14 items-center justify-center rounded-full bg-[#9b1c1c] text-white shadow-lg transition-colors hover:bg-[#7f1d1d]"
       >
         <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.2 }}>
           <Plus className="h-6 w-6" />
@@ -272,9 +272,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <nav
                 id="main-nav"
                 aria-label="Main"
-                className={`${open ? 'block' : 'hidden'} shrink-0 bg-gradient-to-b from-[#2a140f] via-[#3c1d15] to-[#210f0b] p-3 text-white shadow-xl ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
+                className={`${open ? 'block' : 'hidden'} shrink-0 bg-[#2f1b14] p-3 text-white ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
               >
-                <Link href="/" className="mb-4 block rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-[#c9a087]/20 transition-all hover:bg-white/10">
+                <Link href="/" className="mb-4 block rounded-xl bg-[#3d251b] px-3 py-2.5 transition-colors hover:bg-[#4a2e22]">
                   <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
                 </Link>
                 <ul className="space-y-0.5 md:max-h-[calc(100vh-110px)] md:overflow-y-auto md:pr-1">
@@ -285,9 +285,9 @@ export function Shell({ children }: { children: ReactNode }) {
                         <Link
                           href={href}
                           aria-current={active ? 'page' : undefined}
-                          className={`group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-all duration-200 ${active
-                            ? 'bg-gradient-to-r from-[#8b1e1e] to-[#c93b2b] font-semibold text-white shadow-md shadow-[#9b1c1c]/35'
-                            : 'text-[#e5d2c5] hover:translate-x-1 hover:bg-white/10 hover:text-white'}`}
+                          className={`group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${active
+                            ? 'bg-[#9b1c1c] font-semibold text-white'
+                            : 'text-[#e8d6ca] hover:bg-[#3f261c] hover:text-white'}`}
                         >
                           <Icon className={`h-4 w-4 shrink-0 transition-transform duration-200 ${active ? 'scale-110 text-white' : 'text-[#d9a282] group-hover:text-[#fca5a5]'}`} />
                           <span className="truncate">{label}</span>
@@ -298,7 +298,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 </ul>
               </nav>
               <div className="min-w-0 flex-1">
-                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-[#eadcd0] bg-white/90 px-4 py-3 shadow-sm shadow-[#43231a]/5 backdrop-blur-xl">
+                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-[#e5d7ca] bg-white px-4 py-3">
                   <button
                     type="button"
                     className="btn-secondary"
@@ -318,7 +318,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     )}
                     {!restricted && <Notifications />}
                     <div className="hidden items-center gap-2 rounded-full border border-[#e3d3c6] bg-[#faf5f0] py-1 pl-1 pr-3 shadow-sm lg:flex">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-[#7f1d1d] to-[#9a5b32] text-xs font-bold text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#9b1c1c] text-xs font-bold text-white">
                         {initials}
                       </span>
                       <span className="text-sm font-medium text-[#2a140f]">{user.fullName}</span>

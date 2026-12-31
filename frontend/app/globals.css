@@ -1,31 +1,26 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Luxury Red & Brown Enterprise Palette */
-  --color-navy: #2a140f;
-  --color-navy-light: #43231a;
+  /* Neat & Clean Flat Red & Brown Palette (No Gradients, No Glass) */
+  --color-navy: #2f1b14;
+  --color-navy-light: #43281e;
   --color-teal: #9b1c1c;
-  --color-cyan: #c93b2b;
-  --color-violet: #7c4a2d;
-  --color-emerald: #8c5a2b;
-  --color-amber: #b45309;
-  --color-rose: #b91c1c;
-}
-
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  --color-cyan: #b91c1c;
+  --color-violet: #6b442a;
+  --color-emerald: #7c4a2d;
+  --color-amber: #a16207;
+  --color-rose: #9b1c1c;
 }
 
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  70% { transform: scale(1.65); opacity: 0; }
-  100% { transform: scale(1.65); opacity: 0; }
+  0% { transform: scale(0.95); opacity: 0.6; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
 }
 
 @keyframes flowDash {
@@ -33,94 +28,68 @@
 }
 
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  color: #2a140f;
+  color: #2f1b14;
+  background-color: #f8f4f0;
   @apply antialiased;
-  background:
-    radial-gradient(ellipse 80% 50% at 8% -10%, rgba(155, 28, 28, 0.08), transparent 60%),
-    radial-gradient(ellipse 70% 45% at 95% 0%, rgba(124, 74, 45, 0.10), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(180, 83, 9, 0.06), transparent 60%),
-    #faf5f0;
 }
 
 :focus-visible { outline: 2px solid #9b1c1c; outline-offset: 2px; }
 
-/* Warm custom scrollbar */
 ::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(124, 74, 45, 0.32); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(155, 28, 28, 0.65); }
+::-webkit-scrollbar-track { background: #f2ebe4; }
+::-webkit-scrollbar-thumb { background: #c7b09d; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #9b1c1c; }
 
 @layer components {
   .input {
-    @apply min-h-[42px] w-full rounded-xl border bg-white px-3.5 py-2 text-sm text-[#2a140f] shadow-sm transition-all duration-200 placeholder:text-[#a1826d] focus:bg-white focus:outline-none disabled:bg-[#f3ece6] disabled:text-[#8b6f5c];
-    border-color: #e3d3c6;
+    @apply min-h-[42px] w-full rounded-lg border bg-white px-3.5 py-2 text-sm text-[#2f1b14] transition-colors duration-150 placeholder:text-[#a1826d] focus:outline-none disabled:bg-[#f2ebe4] disabled:text-[#8b6f5c];
+    border-color: #dfd0c2;
   }
-  .input:hover:not(:disabled) {
-    border-color: #b7795b;
-  }
+  .input:hover:not(:disabled) { border-color: #9a7056; }
   .input:focus {
     border-color: #9b1c1c;
-    box-shadow: 0 0 0 4px rgba(155, 28, 28, 0.12);
+    box-shadow: 0 0 0 3px rgba(155, 28, 28, 0.12);
   }
   .form-label {
     @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.06em];
     color: #6b442a;
   }
   .btn {
-    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
-    background: linear-gradient(135deg, #7f1d1d 0%, #9b1c1c 50%, #c93b2b 100%);
-    box-shadow: 0 6px 16px -4px rgba(155, 28, 28, 0.35);
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
+    background-color: #9b1c1c;
   }
-  .btn:hover:not(:disabled) {
-    box-shadow: 0 10px 22px -4px rgba(155, 28, 28, 0.45);
-  }
+  .btn:hover:not(:disabled) { background-color: #7f1d1d; }
   .btn-secondary {
-    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border bg-white/95 px-3.5 py-1.5 text-sm font-medium shadow-sm backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40;
-    border-color: #e3d3c6;
-    color: #43231a;
+    @apply inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border bg-white px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-[#fdf5ee] disabled:cursor-not-allowed disabled:opacity-40;
+    border-color: #dfd0c2;
+    color: #3d241b;
   }
   .btn-secondary:hover:not(:disabled) {
-    border-color: #b91c1c;
-    color: #7f1d1d;
+    border-color: #9b1c1c;
+    color: #9b1c1c;
   }
   .link {
     @apply font-semibold underline-offset-2 transition-colors hover:underline;
     color: #9b1c1c;
   }
-  .link:hover {
-    color: #c93b2b;
-  }
-  .hero-aurora {
-    background: linear-gradient(-45deg, #2a140f, #5c1f1a, #8b1e1e, #6b3e26, #2a140f);
-    background-size: 350% 350%;
-    animation: gradientShift 14s ease infinite;
-  }
+  .link:hover { color: #7f1d1d; }
   .glass-card {
-    @apply rounded-2xl border bg-white/95 shadow-sm backdrop-blur-md transition-all duration-300;
-    border-color: #eadcd0;
-    box-shadow: 0 4px 20px -6px rgba(67, 35, 26, 0.08);
+    @apply rounded-xl border bg-white transition-shadow duration-200;
+    border-color: #e5d7ca;
+    box-shadow: 0 1px 3px rgba(47, 27, 20, 0.05);
   }
   .glass-card:hover {
-    border-color: #d6b69d;
-    box-shadow: 0 12px 28px -8px rgba(67, 35, 26, 0.13);
+    box-shadow: 0 6px 16px rgba(47, 27, 20, 0.08);
   }
   .animate-fade-up {
-    animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .animate-float {
-    animation: floatSlow 4.5s ease-in-out infinite;
+    animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .pulse-ring::before {
     content: '';
@@ -135,9 +104,8 @@ body {
     animation: flowDash 1.6s linear infinite;
   }
   .skeleton {
-    background: linear-gradient(90deg, #efe4da 25%, #f8f1eb 50%, #efe4da 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.4s ease-in-out infinite;
+    background-color: #ede3da;
+    @apply animate-pulse;
   }
 }
 
