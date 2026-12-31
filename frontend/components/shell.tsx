@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Bell, Boxes, Building2, CalendarDays, CheckCircle2, ClipboardCheck, ClipboardList,
   Compass, Factory, FileSpreadsheet, FileText, Globe, Handshake, Headphones,
-  KanbanSquare, LayoutDashboard, LogOut, Menu, PackageCheck, Plus, Receipt,
+  KanbanSquare, LayoutDashboard, LogOut, Menu, PackageCheck, PanelLeftClose, Plus, Receipt,
   Search as SearchIcon, Shield, ShoppingCart, Sparkles, Store, Truck, UserCheck,
   UserCircle2, Users, Wallet, Wrench, X,
 } from 'lucide-react';
@@ -126,7 +126,8 @@ function GlobalSearch() {
         <input
           ref={inputRef}
           id="global-search"
-          className="w-full rounded-full bg-transparent px-3 py-2 text-sm text-[#2a140f] placeholder:text-[#a1826d] focus:outline-none"
+          data-pill-search
+          className="w-full rounded-full bg-transparent px-3 py-2 text-sm text-[#14161a] placeholder:text-[#8b909a] outline-none focus:outline-none focus-visible:outline-none"
           placeholder="Search orders, customers, PO numbers, suppliers…"
           value={q}
           onFocus={() => setFocused(true)}
@@ -272,12 +273,23 @@ export function Shell({ children }: { children: ReactNode }) {
               <nav
                 id="main-nav"
                 aria-label="Main"
-                className={`${open ? 'block' : 'hidden'} shrink-0 border-r border-[#1f2229] bg-[#0f1115] p-3 text-[#f8f5f0] ${collapsed ? 'md:hidden' : 'md:block md:w-64'}`}
+                className={`${open ? 'flex flex-col' : 'hidden'} shrink-0 border-r border-[#1f2229] bg-[#0f1115] p-3 text-[#f8f5f0] ${collapsed ? 'md:hidden' : 'md:sticky md:top-0 md:flex md:h-screen md:w-64 md:flex-col'}`}
               >
-                <Link href="/" className="mb-4 block rounded-[12px] bg-[#181b21] px-3 py-2.5 transition-colors hover:bg-[#22262e]">
-                  <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-40" loading="eager" />
-                </Link>
-                <ul className="space-y-0.5 md:max-h-[calc(100vh-110px)] md:overflow-y-auto md:pr-1">
+                <div className="mb-3 flex items-center justify-between gap-2 rounded-[12px] bg-[#181b21] px-2.5 py-2">
+                  <Link href="/" className="min-w-0 flex-1">
+                    <Image src="/logo-light.png" alt="Trendz Comfortz – home" width={1557} height={768} className="h-auto w-32" loading="eager" />
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Collapse sidebar"
+                    aria-controls="main-nav"
+                    onClick={() => (window.matchMedia('(min-width: 48rem)').matches ? setCollapsed(true) : setOpen(false))}
+                    className="rounded-lg p-1.5 text-[#e6cfb8] transition-colors hover:bg-[#242830] hover:text-white"
+                  >
+                    <PanelLeftClose className="h-4 w-4" />
+                  </button>
+                </div>
+                <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-1">
                   {NAV.filter(([, , , permission]) => !permission || user.permissions[permission]).map(([href, label, Icon]) => {
                     const active = href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
                     return (
@@ -296,20 +308,31 @@ export function Shell({ children }: { children: ReactNode }) {
                     );
                   })}
                 </ul>
-              </nav>
-              <div className="min-w-0 flex-1">
-                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2.5 border-b border-[#e6e4dd] bg-white px-4 py-3">
+                <div className="mt-3 border-t border-[#1f2229] pt-2.5">
                   <button
                     type="button"
-                    className="btn-secondary"
-                    aria-controls="main-nav"
-                    onClick={() => (window.matchMedia('(min-width: 48rem)').matches ? setCollapsed(!collapsed) : setOpen(!open))}
+                    onClick={() => api('/auth/logout', { method: 'POST' }).then(() => window.location.assign('/login'))}
+                    className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm font-medium text-[#fda4af] transition-colors hover:bg-[#181b21] hover:text-white"
                   >
-                    <Menu className="h-4 w-4 text-[#43231a]" />
+                    <LogOut className="h-4 w-4" />
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              </nav>
+              <div className="min-w-0 flex-1">
+                <header className="sticky top-0 z-20 flex flex-wrap items-center gap-3 border-b border-[#e6e4dd] bg-white px-4 py-3">
+                  <button
+                    type="button"
+                    className={`btn-secondary ${collapsed ? 'inline-flex' : 'md:hidden'}`}
+                    aria-controls="main-nav"
+                    aria-label="Open menu"
+                    onClick={() => (window.matchMedia('(min-width: 48rem)').matches ? setCollapsed(false) : setOpen(!open))}
+                  >
+                    <Menu className="h-4 w-4 text-[#14161a]" />
                     <span>Menu</span>
                   </button>
                   {!restricted && <GlobalSearch />}
-                  <div className="ml-auto flex items-center gap-2">
+                  <div className="ml-auto flex items-center gap-2.5">
                     {!restricted && user.permissions['sales_orders:create'] && (
                       <Link href="/orders/new" className="btn hidden sm:inline-flex">
                         <Plus className="h-4 w-4" />
@@ -317,20 +340,15 @@ export function Shell({ children }: { children: ReactNode }) {
                       </Link>
                     )}
                     {!restricted && <Notifications />}
-                    <div className="hidden items-center gap-2 rounded-full border border-[#e3d3c6] bg-[#faf5f0] py-1 pl-1 pr-3 shadow-sm lg:flex">
+                    <Link
+                      href="/account"
+                      className="flex items-center gap-2 rounded-full border border-[#dfddd6] bg-[#f7f6f2] py-1 pl-1 pr-3 text-sm font-semibold text-[#14161a] transition-colors hover:border-[#c81e2b] hover:bg-white"
+                    >
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#c81e2b] text-xs font-bold text-white">
                         {initials}
                       </span>
-                      <span className="text-sm font-medium text-[#2a140f]">{user.fullName}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={() => api('/auth/logout', { method: 'POST' }).then(() => window.location.assign('/login'))}
-                    >
-                      <LogOut className="h-4 w-4 text-[#7c4a2d]" />
-                      <span>Sign out</span>
-                    </button>
+                      <span className="hidden sm:inline">{user.fullName}</span>
+                    </Link>
                   </div>
                 </header>
                 <main id="main" className="p-4 md:p-6">

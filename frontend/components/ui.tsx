@@ -290,41 +290,47 @@ export function DataTable<T>({ rows, columns, empty = 'Nothing here yet.', capti
   }
   return (
     <div>
-      {rows.length > 5 && (
+      {!rows.length ? (
+        <p className="rounded-[10px] border border-dashed border-[#e2dfd7] bg-[#faf9f6] px-4 py-6 text-center text-sm text-[#5c626d]">{empty}</p>
+      ) : (
         <>
-          <label htmlFor={id} className="sr-only">Filter {caption}</label>
-          <input id={id} className="input mb-3 max-w-xs rounded-full pl-4" placeholder="Quick filter table…" value={filter} onChange={(e) => setFilter(e.target.value)} />
+          {rows.length > 5 && (
+            <>
+              <label htmlFor={id} className="sr-only">Filter {caption}</label>
+              <input id={id} className="input mb-3 max-w-xs rounded-full pl-4" placeholder="Quick filter table…" value={filter} onChange={(e) => setFilter(e.target.value)} />
+            </>
+          )}
+          <div className="overflow-x-auto rounded-[10px] border border-[#e6e4dd]">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">{caption}</caption>
+              <thead className="bg-[#f7f6f2] text-[11px] uppercase tracking-wider text-[#5c626d]">
+                <tr>
+                  {columns.map((column, index) => (
+                    <th key={column.label} scope="col" className={`px-3.5 py-3 ${column.numeric ? 'text-right' : ''}`}
+                      aria-sort={sort?.index === index ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none'}>
+                      <button type="button" className="font-bold uppercase transition-colors hover:text-[#9b1c1c]" onClick={() => setSort({ index, direction: sort?.index === index && sort.direction === 1 ? -1 : 1 })}>
+                        {column.label}{sort?.index === index ? (sort.direction === 1 ? ' ↑' : ' ↓') : ''}
+                      </button>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f2e6dc] bg-white">
+                {shown.map((row, index) => (
+                  <tr key={(row as { id?: string }).id ?? index} className="transition-colors duration-150 hover:bg-[#fdf5ee]">
+                    {columns.map((column) => (
+                      <td key={column.label} className={`px-3.5 py-3 align-top ${column.numeric ? 'text-right tabular-nums' : ''}`}>
+                        {column.render ? column.render(row) : column.value(row)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!shown.length && <p className="p-4 text-center text-sm text-[#8b6f5c]">No rows match the filter.</p>}
         </>
       )}
-      <div className="overflow-x-auto rounded-[10px] border border-[#e6e4dd]">
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">{caption}</caption>
-          <thead className="bg-[#f7f6f2] text-[11px] uppercase tracking-wider text-[#5c626d]">
-            <tr>
-              {columns.map((column, index) => (
-                <th key={column.label} scope="col" className={`px-3.5 py-3 ${column.numeric ? 'text-right' : ''}`}
-                  aria-sort={sort?.index === index ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none'}>
-                  <button type="button" className="font-bold uppercase transition-colors hover:text-[#9b1c1c]" onClick={() => setSort({ index, direction: sort?.index === index && sort.direction === 1 ? -1 : 1 })}>
-                    {column.label}{sort?.index === index ? (sort.direction === 1 ? ' ↑' : ' ↓') : ''}
-                  </button>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#f2e6dc] bg-white">
-            {shown.map((row, index) => (
-              <tr key={(row as { id?: string }).id ?? index} className="transition-colors duration-150 hover:bg-[#fdf5ee]">
-                {columns.map((column) => (
-                  <td key={column.label} className={`px-3.5 py-3 align-top ${column.numeric ? 'text-right tabular-nums' : ''}`}>
-                    {column.render ? column.render(row) : column.value(row)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {!shown.length && <p className="p-4 text-center text-sm text-[#8b6f5c]">{rows.length ? 'No rows match the filter.' : empty}</p>}
     </div>
   );
 }

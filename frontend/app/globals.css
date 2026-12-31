@@ -38,6 +38,7 @@ body {
 }
 
 :focus-visible { outline: 2px solid #c81e2b; outline-offset: 2px; }
+input[data-pill-search]:focus-visible { outline: none; }
 
 ::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: #f0eee9; }
